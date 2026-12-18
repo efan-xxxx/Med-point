@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Med Point · 疼痛定位</title>
+<style>
+:root{--ink:#173445;--muted:#657b86;--teal:#167c83;--teal-dark:#0e626b;--surface:#fff;--line:#dce6e9;--bg:#f3f7f8;--soft:#eaf5f4;--warm:#8c4e28;--shadow:0 4px 22px #19384d09}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #3baab5;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48}button{transition:background .15s,border-color .15s,transform .15s}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1260px;margin:auto;padding:0 28px 36px}header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;gap:16px}.brand{display:flex;align-items:center;gap:11px}.logo{width:39px;height:39px;background:var(--teal);border-radius:12px;display:grid;place-items:center;color:white}.wordmark{font-size:23px;font-weight:750;letter-spacing:-.65px;line-height:1.15}.subtitle{font-size:12px;color:var(--muted);line-height:1.6}.private{font-size:12px;color:var(--teal-dark);display:flex;gap:7px;align-items:center}.notice{background:#fff9f1;border:1px solid #eddfcd;color:#755536;border-radius:12px;padding:13px 16px;margin:20px 0 25px;font-size:13px;display:flex;gap:10px;align-items:flex-start}.notice-icon{flex:none;font-size:17px}.intro{margin-bottom:20px}.intro h1{font-size:29px;letter-spacing:-.7px;margin:0 0 4px;line-height:1.35}.intro p,.muted{color:var(--muted);margin:0;font-size:13px}.layout{display:grid;grid-template-columns:minmax(310px,.88fr) minmax(430px,1.12fr);gap:20px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.card-head h2{margin:0;font-size:18px;letter-spacing:-.25px}.tag-count{background:var(--soft);color:var(--teal-dark);font-weight:650;font-size:12px;border-radius:20px;padding:4px 12px;white-space:nowrap}.segmented{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);padding:4px;background:#f2f6f7;border-radius:12px;gap:4px}.segmented button{border:0;border-radius:8px;background:transparent;color:var(--muted);padding:8px;font-weight:650}.segmented button[aria-pressed=true]{background:white;color:var(--teal-dark);box-shadow:0 1px 5px #16384719}.map-frame{position:relative;background:radial-gradient(ellipse at center,#fff 24%,#f2f7f8 100%);border-radius:15px;margin-top:14px;min-height:420px;padding-top:36px;display:flex;justify-content:center;align-items:center;overflow:hidden; border:1px solid #edf1f2}.body-svg{width:100%;height:460px;max-width:340px;display:block;overflow:visible}.anatomy{fill:#d9e5e8;stroke:#a9c0c7;stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .14s,stroke .14s}.anatomy:hover,.anatomy:focus-visible{fill:#b9dedc;stroke:#147b83;stroke-width:2}.anatomy.selected{fill:var(--region-fill,#5eaaa9);stroke:var(--region-stroke,#147983);stroke-width:2}.anatomy.active{stroke:#085e66;stroke-width:2.8}.body-detail{stroke:#b2c7cd;fill:none;stroke-width:1.1;stroke-linecap:round;pointer-events:none}.side-label{font-size:11px;fill:#6b8490;font-weight:600}.hover-label{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 12px;color:var(--teal-dark);font-size:12px;box-shadow:0 2px 8px #294c5e0d;pointer-events:none}.legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--dot)}.region-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.region-chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}.region-chip.current{border-color:var(--teal);background:var(--soft)}.region-chip button{background:none;color:var(--ink);border:0;padding:6px 10px;font-size:12px}.region-chip .remove{padding:6px 9px;border-left:1px solid var(--line);color:var(--muted)}.region-chip .remove:hover{background:#fff0ed;color:#a34d38}.stack{display:grid;gap:20px}.assessment-empty{min-height:275px;display:grid;place-items:center;text-align:center;color:var(--muted);border:1px dashed #cfdee2;border-radius:14px;padding:25px}.empty-icon{width:56px;height:56px;border-radius:18px;background:var(--soft);color:var(--teal);display:grid;place-items:center;margin:0 auto 12px}.assessment-empty strong{font-size:16px;color:var(--ink)}.assessment-empty p{font-size:13px;margin:5px 0 0}.field{border:0;padding:0;margin:0 0 19px;min-width:0}.field legend,.field label.block{font-size:14px;font-weight:700;margin-bottom:8px;display:block}.optional{font-weight:400;color:var(--muted);font-size:12px;margin-left:5px}.nrs{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.nrs button{padding:8px 0;background:#f4f7f8;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-weight:650;min-width:0}.nrs button[aria-pressed=true]{background:var(--score-color);border-color:var(--teal-dark);box-shadow:inset 0 0 0 1px var(--teal-dark)}.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.nrs-status{background:#f4f8f9;border-radius:8px;padding:8px 10px;color:var(--muted);font-size:12px;margin-top:9px;min-height:35px}.choice-wrap{display:flex;flex-wrap:wrap;gap:7px}.choice{border:1px solid var(--line);background:#fff;color:#3f5964;border-radius:8px;padding:7px 11px;font-size:13px;line-height:1.4}.choice:hover{border-color:var(--teal)}.choice[aria-pressed=true]{background:var(--soft);border-color:#7bb9b7;color:var(--teal-dark);font-weight:650}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}select,textarea{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);font-size:13px}textarea{resize:vertical;min-height:72px}.textbtn{border:0;background:transparent;color:var(--muted);font-size:12px;padding:6px 0}.textbtn:hover{color:#aa513c}.primary{border:0;background:var(--teal);color:white;border-radius:10px;padding:9px 15px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;gap:7px}.primary:hover:not(:disabled){background:var(--teal-dark)}.summary{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:#f4f8f9;border:1px solid #e3ecee;border-radius:12px;padding:14px;font-size:13px;color:#324e5b;min-height:90px}.summary.empty{color:var(--muted)}.report-disclaimer{font-size:11px;color:#755536;margin:11px 0 0}.summary-note{font-size:12px;color:var(--muted);margin:6px 0 11px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#153b47;color:#fff;border-radius:12px;padding:10px 18px;box-shadow:0 9px 30px #123a4340;z-index:5;max-width:90%;text-align:center;font-size:13px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:var(--muted);font-size:11px}.footer button{padding:0}@media(min-width:851px) and (min-height:850px){.map-card{position:sticky;top:16px}}.hintline{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.map-frame{min-height:360px}.body-svg{height:420px}.shell{padding:0 15px 28px}.header-inner{padding:15px}.card{padding:17px}.intro h1{font-size:24px}.private{font-size:11px}.notice{margin:14px 0 20px}}@media(max-width:390px){.row2{grid-template-columns:1fr}.nrs{gap:2px}.nrs button{font-size:12px}.private{display:none}.card-head h2{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27"><circle cx="16" cy="16" r="10" fill="none" stroke="white" stroke-width="1.6"/><circle cx="16" cy="16" r="4.5" fill="white"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><div class="wordmark">Med Point</div><div class="subtitle">疼痛定位与主诉助手</div></div></div><div class="private"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8V6a5 5 0 0110 0v2M4 8h12v10H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 本地处理 · 不上传数据</div></div></header>
+<main class="shell"><div class="notice"><span class="notice-icon" aria-hidden="true">⚠️</span><span id="noticeText">本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</span></div>
+<section class="intro"><h1>哪里不舒服？</h1><p>在人体图上选择疼痛区域，分别记录感受，让症状更容易被理解。</p></section>
+<div class="layout">
+<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#ade0dd"></i>轻度</span><span><i class="dot" style="--dot:#efc58e"></i>中度</span><span><i class="dot" style="--dot:#dc958b"></i>重度</span></div><p class="hintline">左右侧以你自身为准；可跨视图选择多个部位。</p><div id="regionList" class="region-list"></div></section>
+<div class="stack"><section class="card" aria-labelledby="assessmentHeading"><div class="card-head"><h2 id="assessmentHeading">疼痛评估</h2><button id="removeCurrent" class="textbtn" hidden>移除此部位 ×</button></div><div id="assessment"></div></section>
+<section class="card" aria-labelledby="summaryHeading"><div class="card-head"><h2 id="summaryHeading">症状摘要</h2><button class="primary" id="copy" disabled><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="7" y="6" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 14H4a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2" stroke="currentColor" stroke-width="1.5"/></svg>复制摘要</button></div><p class="summary-note">根据已填写内容实时更新，可用于向医生或 AI 描述症状。</p><div class="summary empty" id="summary" role="region" aria-label="实时症状摘要">选择部位后，症状记录将在此显示。</div><p id="reportDisclaimer" class="report-disclaimer" hidden>⚠️ 本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</p></section></div></div>
+<footer class="footer"><span>刷新或关闭页面将清除当前记录。</span><button id="reset" class="textbtn" disabled>清空所有记录</button></footer></main><div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const DISCLAIMER = '⚠️ '+document.getElementById('noticeText').textContent;
+const el = id => document.getElementById(id);
+const regions = [];
+const add = (view,id,name,d,transform='') => regions.push({view,id:view+'-'+id,name,d,transform});
+const central = {
+front:[['head','头部 / 面部','M150 13 C128 13 117 30 118 52 Q118 70 130 82 L139 89 Q150 94 161 89 L170 82 Q182 70 182 52 C183 30 172 13 150 13Z'],['neck','颈部前侧','M139 90 Q150 95 161 90 L165 108 Q150 119 135 108Z'],['chest','胸部','M135 109 Q150 121 165 109 L184 116 Q195 137 190 159 L183 177 L117 177 L110 159 Q105 137 116 116Z'],['upper-abdomen','上腹部','M117 177 L183 177 Q178 194 182 214 L118 214 Q122 194 117 177Z'],['lower-abdomen','下腹部','M118 214 L182 214 Q184 228 191 244 Q150 253 109 244 Q116 228 118 214Z'],['pelvis','骨盆 / 腹股沟','M109 244 Q150 253 191 244 L195 260 Q185 275 166 282 L150 270 L134 282 Q115 275 105 260Z']],
+back:[['head','后脑部','M150 13 C128 13 117 30 118 52 Q118 70 130 82 L139 89 Q150 94 161 89 L170 82 Q182 70 182 52 C183 30 172 13 150 13Z'],['neck','后颈部','M139 90 Q150 95 161 90 L165 108 Q150 119 135 108Z'],['upper-back','上背部','M135 109 Q150 121 165 109 L184 116 Q195 137 190 159 L183 177 L117 177 L110 159 Q105 137 116 116Z'],['mid-back','中背部','M117 177 L183 177 Q178 194 182 214 L118 214 Q122 194 117 177Z'],['lower-back','下背部 / 腰部','M118 214 L182 214 Q184 228 191 244 Q150 253 109 244 Q116 228 118 214Z']]
+};
+const limbs=[
+['shoulder','肩部','M116 116 Q93 118 84 137 Q80 146 81 160 L110 159 Q105 137 116 116Z'],
+['upper-arm','上臂','M81 160 L110 159 L105 195 L96 218 L74 212 Q75 181 81 160Z'],
+['elbow','肘关节','M74 212 L96 218 L92 236 L70 230Z'],
+['forearm','前臂','M70 230 L92 236 Q83 260 74 284 L56 281 Q61 250 70 230Z'],
+['hand','手部 / 手腕','M56 281 L74 284 L72 298 Q73 305 69 309 L64 315 L60 331 Q58 335 55 332 L55 320 L50 334 Q47 337 44 333 L46 319 L40 329 Q36 332 35 327 L41 309 Q34 316 32 312 Q32 307 39 300 L49 289Z'],
+['thigh','大腿','M105 260 Q115 275 134 282 L150 270 L146 319 L137 359 L107 359 Q104 332 101 309 Q99 280 105 260Z'],
+['knee','膝关节','M107 359 L137 359 L135 381 Q121 388 108 381Z'],
+['calf','小腿','M108 381 Q121 388 135 381 Q138 418 130 447 L125 475 L108 475 Q108 448 102 420 Q98 397 108 381Z'],
+['foot','踝关节 / 足部','M108 475 L125 475 L128 494 Q126 503 118 505 L91 505 Q86 501 92 495 L104 486Z']
+];
+for(const view of ['front','back']){
+ for(const [id,name,d] of central[view])add(view,id,name,d);
+ for(const [id,name,d] of limbs){
+  for(const mirrored of [false,true]){
+   const side=(view==='front')?(mirrored?'左':'右'):(mirrored?'右':'左');
+   let desc=name;
+   if(view==='back'&&id==='thigh')desc='大腿后侧';
+   if(view==='front'&&id==='calf')desc='小腿前侧';
+   if(view==='back'&&id==='calf')desc='小腿后侧';
+   if(view==='back'&&id==='knee')desc='膝后侧';
+   if(view==='front'&&id==='thigh')desc='大腿前侧';
+   let sidedName=side+desc;
+   add(view,side+'-'+id,sidedName,d,mirrored?'translate(300 0) scale(-1 1)':'');
+  }
+ }
+ if(view==='back'){
+  add(view,'left-buttock','左臀部','M109 244 Q130 250 150 249 L150 270 L134 282 Q115 275 105 260Z');
+  add(view,'right-buttock','右臀部','M150 249 Q170 250 191 244 L195 260 Q185 275 166 282 L150 270Z');
+ }
+}
+const types=['钝痛 / 隐痛','刺痛 / 锐痛','胀痛','烧灼痛','跳痛 / 搏动性痛','酸痛','麻木 / 过电感','不确定'];
+const factors=['按压加重','活动后加重','休息后缓解','与进食相关','与呼吸相关','体位改变相关','不确定'];
+const associated=['发热','恶心 / 呕吐','头晕','乏力','局部肿胀','不确定'];
+const fieldOptions={onset:['突发（数小时内）','近期（数天）','持续（数周及以上）','其他 / 不确定'],frequency:['阵发性','持续性','间歇性','不确定'],change:['逐渐加重','逐渐减轻','基本不变','反复波动','不确定']};
+const state={view:'front',active:null,records:new Map()};
+const lookup=id=>regions.find(r=>r.id===id);
+const initial=()=>({score:null,types:[],onset:'',frequency:'',change:'',factors:[],associated:[],notes:''});
+const scoreColor=n=>n===null?'#65adae':n===0?'#e0ecec':n<=3?'#ade0dd':n<=6?'#efc58e':n<=9?'#dc958b':'#cf8079';
+const scaleText=n=>n===null?'尚未评分。请选择最符合当前感受的数字。':n===0?'0 / 10 · 无痛':n<=3?n+' / 10 · 轻度疼痛，可能较少影响活动或睡眠':n<=6?n+' / 10 · 中度疼痛，可能影响专注、活动或睡眠':n<=9?n+' / 10 · 重度疼痛，可能难以忍受':'10 / 10 · 最严重的疼痛';
+function addRecord(id){
+ if(!lookup(id))return;
+ if(!state.records.has(id))state.records.set(id,initial());
+ state.active=id;
+}
+function removeRecord(id){
+ state.records.delete(id);
+ if(state.active===id){state.active=state.records.keys().next().value??null;if(state.active)state.view=lookup(state.active).view;}
+}
+function setField(id,key,value){const record=state.records.get(id);if(record)record[key]=value}
+function toggleField(id,key,value){const record=state.records.get(id);if(!record)return;const values=record[key];record[key]=values.includes(value)?values.filter(v=>v!==value):value==='不确定'?['不确定']:[...values.filter(v=>v!=='不确定'),value]}
+function summarize(){
+ return [...state.records].map(([id,r],i)=>{const region=lookup(id);const values=[
+ '位置：'+region.name+'（'+(region.view==='front'?'正面':'背面')+'）',
+ '疼痛强度（NRS）：'+(r.score===null?'未填写':r.score+'/10'),
+ '疼痛性质：'+(r.types.join('、')||'未填写'),
+ '起病时间：'+(r.onset||'未填写'),
+ '频率：'+(r.frequency||'未填写'),
+ '变化趋势：'+(r.change||'未填写'),
+ '诱发 / 缓解因素：'+(r.factors.join('、')||'未填写'),
+ '伴随症状：'+(r.associated.join('、')||'未填写')
+ ];if(r.notes.trim())values.push('补充描述：'+r.notes.trim());return '【部位 '+(i+1)+'】\n'+values.join('\n')}).join('\n\n')
+}
+function renderMap(){
+ const map=el('bodyMap');map.replaceChildren();
+ const ns='http://www.w3.org/2000/svg';
+ const mk=(type,attrs)=>{const node=document.createElementNS(ns,type);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));return node};
+ for(const [x,side] of [[48,state.view==='front'?'右侧':'左侧'],[252,state.view==='front'?'左侧':'右侧']]){const label=mk('text',{x,y:'34','text-anchor':'middle',class:'side-label'});label.textContent=side;map.append(label)}
+ for(const r of regions.filter(r=>r.view===state.view)){
+  const selected=state.records.has(r.id),active=state.active===r.id;
+  const path=mk('path',{d:r.d,transform:r.transform,class:'anatomy'+(selected?' selected':'')+(active?' active':''),tabindex:'0',role:'button','aria-label':r.name,'aria-pressed':selected?'true':'false','data-region':r.id});
+  if(selected)path.style.setProperty('--region-fill',scoreColor(state.records.get(r.id).score));
+  path.addEventListener('pointerenter',()=>el('hoverLabel').textContent=r.name);
+  path.addEventListener('pointerleave',()=>el('hoverLabel').textContent=state.active?lookup(state.active).name:'点击身体部位进行标记');
+  path.addEventListener('focus',()=>el('hoverLabel').textContent=r.name);
+  const select=()=>{addRecord(r.id);renderAll();if(matchMedia('(max-width:850px)').matches)el('assessmentHeading').scrollIntoView({block:'nearest',behavior:'smooth'});};
+  path.addEventListener('click',select);path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();const current=[...map.querySelectorAll('[data-region]')].find(p=>p.dataset.region===r.id);current?.focus();}});map.append(path);
+ }
+ const facial=state.view==='front'?'M135 48h7 M158 48h7 M150 51l-3 12 5 1 M143 73q7 3 14 0 M125 40q2-16 9-18 M166 22q7 2 9 18 M150 132v29 M144 198q6 4 12 0':'M150 110v132 M130 140q10 8 15 22 M170 140q-10 8-15 22';
+ map.append(mk('path',{d:facial,class:'body-detail'}));
+ el('hoverLabel').textContent=state.active?lookup(state.active).name:'点击身体部位进行标记';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
+}
+function renderList(){
+ el('count').textContent='已选 '+state.records.size+' 个部位';el('reset').disabled=!state.records.size;
+ const list=el('regionList');list.replaceChildren();
+ for(const [id,r] of state.records){const region=lookup(id);let wrap=document.createElement('div');wrap.className='region-chip'+(state.active===id?' current':'');const label=document.createElement('button');label.textContent=region.name+(r.score===null?'':' · '+r.score);label.setAttribute('aria-label','编辑'+region.name);label.onclick=()=>{state.active=id;state.view=region.view;renderAll()};const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','移除'+region.name);remove.onclick=()=>{removeRecord(id);renderAll()};wrap.append(label,remove);list.append(wrap)}
+}
+function field(label,content){const f=document.createElement('fieldset');f.className='field';const title=document.createElement('legend');title.textContent=label;f.append(title,content);return f}
+function choose(id,key,options){const wrap=document.createElement('div');wrap.className='choice-wrap';for(const v of options){const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=v;b.setAttribute('aria-pressed',String(state.records.get(id)[key].includes(v)));b.onclick=()=>{toggleField(id,key,v);[...wrap.children].forEach(btn=>btn.setAttribute('aria-pressed',String(state.records.get(id)[key].includes(btn.textContent))));renderSummary()};wrap.append(b)}return wrap}
+function selectField(id,key,label){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.className='block';l.htmlFor='field-'+key;l.textContent=label;const select=document.createElement('select');select.id=l.htmlFor;for(const v of ['',...fieldOptions[key]]){const opt=document.createElement('option');opt.value=v;opt.textContent=v||'未填写';select.append(opt)}select.value=state.records.get(id)[key];select.onchange=()=>{setField(id,key,select.value);renderSummary()};f.append(l,select);return f}
+function renderAssessment(){
+ const area=el('assessment');area.replaceChildren();el('removeCurrent').hidden=!state.active;
+ if(!state.active){area.innerHTML='<div class="assessment-empty"><div><div class="empty-icon"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><strong>请选择疼痛部位</strong><p>点击人体图中的位置，即可填写该部位的疼痛情况。</p></div></div>';return}
+ const id=state.active,r=state.records.get(id),region=lookup(id);
+ const heading=document.createElement('div');heading.style.cssText='display:flex;align-items:center;gap:8px;margin:-4px 0 16px';const title=document.createElement('strong');title.textContent=region.name;title.style.fontSize='19px';const side=document.createElement('span');side.className='tag-count';side.textContent=region.view==='front'?'正面':'背面';heading.append(title,side);area.append(heading);
+ const scale=document.createElement('div');const scoreRow=document.createElement('div');scoreRow.className='nrs';const status=document.createElement('div');status.className='nrs-status';status.textContent=scaleText(r.score);status.setAttribute('aria-live','polite');
+ for(let i=0;i<=10;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.style.setProperty('--score-color',scoreColor(i));b.setAttribute('aria-label','NRS '+i+' 分');b.setAttribute('aria-pressed',String(r.score===i));b.onclick=()=>{setField(id,'score',r.score===i?null:i);[...scoreRow.children].forEach((btn,n)=>btn.setAttribute('aria-pressed',String(r.score===n)));status.textContent=scaleText(r.score);renderMap();renderList();renderSummary()};scoreRow.append(b)}
+ const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span>无痛</span><span>中度</span><span>最严重</span>';scale.append(scoreRow,labels,status);area.append(field('疼痛强度（NRS 0–10）',scale),field('疼痛性质 · 可多选',choose(id,'types',types)));
+ const row=document.createElement('div');row.className='row2';row.append(selectField(id,'onset','起病时间'),selectField(id,'frequency','疼痛频率'));area.append(row,selectField(id,'change','疼痛变化趋势'),field('诱发或缓解因素 · 可多选',choose(id,'factors',factors)),field('伴随症状 · 可多选',choose(id,'associated',associated)));
+ const notes=document.createElement('textarea');notes.id='notes';notes.placeholder='例如：疼痛向其他部位延伸、单次持续时间、活动影响等（选填）';notes.value=r.notes;notes.setAttribute('aria-label','补充描述');notes.addEventListener('input',()=>{setField(id,'notes',notes.value);renderSummary()});area.append(field('补充描述',notes));
+}
+function renderSummary(){const text=summarize();el('summary').textContent=text||'选择部位后，症状记录将在此显示。';el('summary').classList.toggle('empty',!text);el('reportDisclaimer').hidden=!text;el('copy').disabled=!text}
+function renderAll(){renderMap();renderList();renderAssessment();renderSummary()}
+function toast(text){el('toast').textContent=text;el('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el('toast').hidden=true,2300)}
+async function copySummary(){const content=summarize();if(!content)return;const text='个人疼痛症状记录\n以下为本人填写的症状信息，未填写项不代表没有症状。\n\n'+content+'\n\n'+DISCLAIMER;
+ try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);toast('已复制症状摘要')}catch{const input=document.createElement('textarea');input.value=text;input.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();if(ok)toast('已复制症状摘要');else{const manual=document.createElement('textarea');manual.value=text;manual.readOnly=true;manual.style.marginTop='10px';el('summary').append(manual);manual.focus();manual.select();toast('请手动复制已选中文本')}}}
+el('viewSwitch').addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(btn){state.view=btn.dataset.view;renderMap()}});
+el('removeCurrent').onclick=()=>{if(state.active){removeRecord(state.active);renderAll()}};
+el('reset').onclick=()=>{if(state.records.size&&confirm('清空所有疼痛记录？此操作不可撤销。')){state.records.clear();state.active=null;state.view='front';renderAll();toast('已清空记录')}};
+el('copy').onclick=copySummary;
+renderAll();
+</script>
+</body>
+</html>
