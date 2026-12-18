@@ -14,7 +14,7 @@
 <main class="shell"><div class="notice"><span class="notice-icon" aria-hidden="true">⚠️</span><span id="noticeText">本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</span></div>
 <section class="intro"><h1>哪里不舒服？</h1><p>在人体图上选择疼痛区域，分别记录感受，让症状更容易被理解。</p></section>
 <div class="layout">
-<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#e0ecec;border:1px solid #a2bcc1"></i>无痛</span><span><i class="dot" style="--dot:#ade0dd"></i>轻度</span><span><i class="dot" style="--dot:#efc58e"></i>中度</span><span><i class="dot" style="--dot:#dc958b"></i>重度</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
+<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option><option value="torsoDetail">胸腹 / 脊背细分</option></optgroup><optgroup label="关节周围细分"><option value="leftShoulder">左肩细分</option><option value="rightShoulder">右肩细分</option><option value="leftElbow">左肘细分</option><option value="rightElbow">右肘细分</option><option value="leftHip">左髋细分</option><option value="rightHip">右髋细分</option><option value="leftKnee">左膝细分</option><option value="rightKnee">右膝细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#e0ecec;border:1px solid #a2bcc1"></i>无痛</span><span><i class="dot" style="--dot:#ade0dd"></i>轻度</span><span><i class="dot" style="--dot:#efc58e"></i>中度</span><span><i class="dot" style="--dot:#dc958b"></i>重度</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
 <div class="stack"><section class="card" aria-labelledby="assessmentHeading"><div class="card-head"><h2 id="assessmentHeading">疼痛评估</h2><button id="removeCurrent" class="textbtn" hidden>移除此部位 ×</button></div><div id="recordNavigation" class="record-navigation" hidden><label for="recordPicker" class="visually-hidden">选择已记录部位</label><button id="prevRecord" aria-label="上一个部位" title="上一个部位">‹</button><select id="recordPicker" aria-label="选择已记录部位"></select><button id="nextRecord" aria-label="下一个部位" title="下一个部位">›</button></div><div id="assessment"></div><div id="assessmentActions" class="assessment-actions" hidden><button id="backToMap" class="secondary">← 继续定位</button><button id="nextIncomplete" class="primary">查看摘要 →</button></div></section>
 <section class="card" aria-labelledby="summaryHeading"><div class="card-head"><h2 id="summaryHeading">症状摘要</h2><button class="primary" id="copy" disabled><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="7" y="6" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 14H4a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2" stroke="currentColor" stroke-width="1.5"/></svg>复制摘要</button></div><p class="summary-note">只展示已记录的信息；未填写的项目单独列出，不代表没有相关症状。</p><div class="summary empty" id="summary" role="region" aria-label="实时症状摘要">选择部位后，症状记录将在此显示。</div><p id="reportDisclaimer" class="report-disclaimer" hidden>⚠️ 本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</p></section></div></div>
 <footer class="footer"><span>刷新或关闭页面将清除当前记录。</span><button id="reset" class="textbtn" disabled>清空所有记录</button></footer></main><nav class="mobile-nav" aria-label="快速跳转"><button id="goMap"><strong>定位</strong><span id="mobileCount">0 个部位</span></button><button id="goAssessment"><strong>评估</strong><span>当前部位</span></button><button id="goSummary"><strong>摘要</strong><span>查看与复制</span></button></nav><div class="toast" id="toast" role="status" hidden></div>
@@ -80,8 +80,8 @@ for(const view of ['front','back']){
  }
 }
 // Dedicated close-up diagrams; coarse regions remain separate records.
-const detailZooms=['headDetail','leftHand','rightHand','leftFoot','rightFoot'];
-const addDetail=(view,id,name,d,zoom,parent,transform='',label=null)=>regions.push({view,id:view+'-detail-'+id,name,d,transform,detailZoom:zoom,parentId:view+'-'+parent,label});
+const detailZooms=['headDetail','leftHand','rightHand','leftFoot','rightFoot','torsoDetail','leftShoulder','rightShoulder','leftElbow','rightElbow','leftHip','rightHip','leftKnee','rightKnee'];
+const addDetail=(view,id,name,d,zoom,parent,transform='',label=null,short=null)=>{const parentIds=(Array.isArray(parent)?parent:[parent]).map(x=>view+'-'+x);regions.push({view,id:view+'-detail-'+id,name,d,transform,detailZoom:zoom,parentId:parentIds[0],parentIds,label,short})};
 const flip='translate(300 0) scale(-1 1)';
 for(const mirrored of [false,true]){
  const side=mirrored?'左':'右',tr=mirrored?flip:'',prefix=side+'-';
@@ -141,6 +141,81 @@ for(const view of ['front','back'])for(const [side,handZoom,footZoom] of [['左'
  for(const [id,name,d,label] of handPieces){const desc=id==='centre'&&view==='back'?'手背':name;addDetail(view,side+'-hand-'+id,side+desc,d,handZoom,side+'-hand',handMirror,label)}
  const footMirror=(view==='front'?side==='右':side==='左')?flip:'';
  for(const [id,name,d,label] of view==='front'?footFront:footBack)addDetail(view,side+'-foot-'+id,side+name,d,footZoom,side+'-foot',footMirror,label)
+}
+// Surface-oriented torso and joint close-ups, not vertebral-level clinical imaging.
+const torsoZoom='torsoDetail';
+const torsoAdd=(view,id,name,d,parents,label,short=null,transform='')=>addDetail(view,'torso-'+id,name,d,torsoZoom,parents,transform,label,short);
+for(const mirrored of [false,true]){
+ const side=mirrored?'左':'右',tr=mirrored?flip:'';
+ const chest=side+'-chest',up=side+'-upper-abdomen',low=side+'-lower-abdomen';
+ for(const [id,name,d,parent,label,short] of [
+ ['clavicle',side+'锁骨附近','M116 33 Q82 38 65 65 L64 76 L130 68 L130 45Z',chest,[99,58],'锁骨附近'],
+ ['upper-chest',side+'胸部上区','M64 76 L130 68 L130 106 L60 106 Q60 88 64 76Z',chest,[96,93],'上胸部'],
+ ['lower-chest',side+'胸部下区 / 肋部','M60 106 L130 106 L130 143 L74 143 Q65 128 60 106Z',chest,[96,127],'下胸/肋部'],
+ ['hypochondriac',side+'季肋区（上腹外侧）','M74 143 L125 143 L125 194 L77 194 Q78 169 74 143Z',up,[100,171],'季肋区'],
+ ['lumbar-abdomen',side+'腰腹区（中腹外侧）','M77 194 L125 194 L125 245 L70 245 Q75 221 77 194Z',[up,low],[100,221],'腰腹区'],
+ ['iliac',side+'髂区（下腹外侧）','M70 245 L125 245 L125 305 L93 316 Q78 294 65 269Z',low,[100,278],'髂区']
+ ])torsoAdd('front',side+'-'+id,name,d,parent,label,short,tr);
+}
+torsoAdd('front','sternum','胸骨区','M130 45 L170 45 L170 143 L130 143Z','chest',[150,96],'胸骨区');
+torsoAdd('front','epigastric','腹上区（上腹正中）','M125 143 L175 143 L175 194 L125 194Z','upper-abdomen',[150,171],'腹上区');
+torsoAdd('front','umbilical','脐区（中腹正中）','M125 194 L175 194 L175 245 L125 245Z',['upper-abdomen','lower-abdomen'],[150,221],'脐区');
+torsoAdd('front','hypogastric','下腹区（下腹正中）','M125 245 L175 245 L175 305 Q150 321 125 305Z','lower-abdomen',[150,278],'下腹区');
+for(const mirrored of [false,true]){
+ const side=mirrored?'右':'左',tr=mirrored?flip:'';
+ const ub=side+'-upper-back',mb=side+'-mid-back',lb=side+'-lower-back',butt=(side==='左'?'left':'right')+'-buttock';
+ for(const [id,name,d,parent,label,short] of [
+ ['cervical-side',side+'后颈部 / 颈椎旁','M119 30 L136 30 L136 60 L112 60Z','neck',[124,48],'颈旁'],
+ ['upper-thoracic-side',side+'上胸椎旁 / 上背部','M112 60 L128 60 L128 104 L64 104 Q65 73 112 60Z',ub,[97,86],'上背'],
+ ['mid-thoracic-side',side+'中胸椎旁 / 肩胛区','M64 104 L128 104 L128 148 L68 148 Q64 128 64 104Z',[ub,mb],[98,128],'肩胛区'],
+ ['lower-thoracic-side',side+'下胸椎旁 / 中下背','M68 148 L128 148 L128 192 L82 192 Q76 169 68 148Z',mb,[103,172],'中下背'],
+ ['upper-lumbar-side',side+'上腰椎旁 / 上腰部','M82 192 L128 192 L128 235 L78 235 Q80 210 82 192Z',lb,[106,215],'上腰部'],
+ ['lower-lumbar-side',side+'下腰椎旁 / 下腰部','M78 235 L128 235 L128 276 L70 276 Q71 255 78 235Z',lb,[101,257],'下腰部'],
+ ['sacroiliac-side',side+'骶髂区域 / 臀上部','M70 276 L128 276 L138 327 L94 317 Q80 309 70 276Z',[lb,butt],[103,298],'骶髂区']
+ ])torsoAdd('back',side+'-'+id,name,d,parent,label,short,tr);
+}
+for(const [id,name,d,parent,label,short] of [
+ ['cervical','颈椎正中区域','M136 30 L164 30 L164 60 L136 60Z','neck',[150,48],'颈椎'],
+ ['upper-thoracic','上胸椎正中区域','M128 60 L172 60 L172 104 L128 104Z','upper-back',[150,86],'上胸椎'],
+ ['mid-thoracic','中胸椎正中区域','M128 104 L172 104 L172 148 L128 148Z',['upper-back','mid-back'],[150,128],'中胸椎'],
+ ['lower-thoracic','下胸椎正中区域','M128 148 L172 148 L172 192 L128 192Z','mid-back',[150,172],'下胸椎'],
+ ['upper-lumbar','上腰椎正中区域','M128 192 L172 192 L172 235 L128 235Z','lower-back',[150,215],'上腰椎'],
+ ['lower-lumbar','下腰椎正中区域','M128 235 L172 235 L172 276 L128 276Z','lower-back',[150,257],'下腰椎'],
+ ['sacrum','骶骨区域','M128 276 L172 276 L168 307 L132 307Z',['lower-back','left-buttock','right-buttock'],[150,293],'骶骨区'],
+ ['coccyx','尾骨区域','M132 307 L168 307 L162 327 Q150 334 138 327Z',['left-buttock','right-buttock'],[150,322],'尾骨区']
+])torsoAdd('back',id,name,d,parent,label,short);
+const jointKinds=['Shoulder','Elbow','Hip','Knee'];
+for(const view of ['front','back'])for(const [side,sideKey] of [['左','left'],['右','right']])for(const kind of jointKinds){
+ const zoom=sideKey+kind,mirror=(view==='front'?side==='右':side==='左')?flip:'';
+ const base=kind.toLowerCase(),p=base==='hip'?(view==='front'?(side==='左'?'left-pelvis':'right-pelvis'):(side==='左'?'left-buttock':'right-buttock')):side+'-'+base;
+ const upper=side+'-'+(kind==='Elbow'?'upper-arm':kind==='Knee'?'thigh':kind==='Shoulder'?'shoulder':(view==='front'?'lower-abdomen':'lower-back'));
+ const lower=side+'-'+(kind==='Elbow'?'forearm':kind==='Knee'?'calf':kind==='Shoulder'?'upper-arm':'thigh');
+ const jointName={Shoulder:'肩',Elbow:'肘',Hip:'髋',Knee:'膝'}[kind];
+ const centreNames={Shoulder:view==='front'?'肩关节前侧':'肩关节后侧',Elbow:view==='front'?'肘前 / 肘窝':'肘后 / 鹰嘴区域',Hip:view==='front'?'髋前部':'臀部中央',Knee:view==='front'?'膝前 / 髌骨区域':'膝后 / 腘窝区域'};
+ const common=[
+ ['above',jointName+'上方','M112 37 L188 37 L192 113 L108 113Z',[upper,p],[150,76],jointName+'上方'],
+ ['medial',jointName+'内侧','M108 113 L131 113 L131 210 L96 210 Q90 158 108 113Z',p,[113,164],'内侧'],
+ ['center',centreNames[kind],'M131 113 L169 113 L169 210 L131 210Z',p,[150,164],view==='front'?'前侧':'后侧'],
+ ['lateral',jointName+'外侧','M169 113 L192 113 Q210 158 204 210 L169 210Z',p,[188,164],'外侧'],
+ ['below',jointName+'下方','M96 210 L204 210 L189 315 L111 315Z',[p,lower],[150,261],jointName+'下方']
+ ];
+ const shoulder=[
+ ['above','肩顶部','M105 63 Q142 35 175 46 Q203 48 216 77 L169 96 L126 96Z',p,[155,70],'肩顶部'],
+ ['medial',view==='front'?'肩内侧 / 锁骨邻近':'肩内侧 / 肩胛邻近','M105 63 L126 96 L125 195 L92 204 Q76 134 105 63Z',[p,side+'-'+(view==='front'?'chest':'upper-back')],[106,138],'内侧'],
+ ['center',centreNames[kind],'M126 96 L169 96 L183 195 L125 195Z',p,[151,142],view==='front'?'前侧':'后侧'],
+ ['lateral','肩外侧 / 三角肌区','M169 96 L216 77 Q247 129 222 204 L183 195Z',p,[206,141],'肩外侧'],
+ ['below','肩下方 / 上臂近端','M92 204 L125 195 L183 195 L222 204 L195 310 L121 310Z',[p,lower],[157,255],'上臂近端']
+ ];
+ const hip=[
+ ['above','髋上方 / 骨盆邻近','M99 47 L201 47 L212 125 L88 125Z',[upper,p],[150,85],'髋上方'],
+ ['medial',view==='front'?'髋内侧 / 腹股沟':'臀内侧','M88 125 L128 125 L128 215 L95 221 Q76 177 88 125Z',p,[108,171],'内侧'],
+ ['center',centreNames[kind],'M128 125 L172 125 L172 215 L128 215Z',p,[150,170],view==='front'?'髋前部':'臀中央'],
+ ['lateral','髋外侧','M172 125 L212 125 Q224 177 205 221 L172 215Z',p,[192,171],'髋外侧'],
+ ['below','髋下方 / 大腿近端','M95 221 L128 215 L172 215 L205 221 L187 315 L113 315Z',[p,lower],[150,264],'大腿近端']
+ ];
+ for(const [id,name,d,parent,label,short] of kind==='Shoulder'?shoulder:kind==='Hip'?hip:common){
+  addDetail(view,side+'-'+base+'-'+id,side+name,d,zoom,parent,mirror,label,short);
+ }
 }
 const types=['钝痛 / 隐痛','刺痛 / 锐痛','胀痛','烧灼痛','跳痛 / 搏动性痛','酸痛','麻木 / 过电感','不确定'];
 const factors=['按压加重','活动后加重','休息后缓解','与进食相关','与呼吸相关','体位改变相关','未观察到明确因素','不确定'];
@@ -204,7 +279,7 @@ function renderMap(){
  const defs=mk('defs',{});const grad=mk('linearGradient',{id:'skinTone',x1:'0%',x2:'100%',y1:'12%',y2:'80%'});for(const [offset,color] of [['0%','#e7f0f0'],['52%','#d7e7e9'],['100%','#bdd4d9']])grad.append(mk('stop',{'offset':offset,'stop-color':color}));const arrow=mk('marker',{id:'radiationHead',markerWidth:'7',markerHeight:'7',refX:'6',refY:'3.5',orient:'auto',markerUnits:'strokeWidth'});arrow.append(mk('path',{d:'M0 0 L7 3.5 L0 7 L1.6 3.5Z',fill:'#0d6f79'}));defs.append(grad,arrow);map.append(defs);
  if(state.zoom==='full')for(const [x,side] of [[48,state.view==='front'?'右侧':'左侧'],[252,state.view==='front'?'左侧':'右侧']]){const label=mk('text',{x,y:'34','text-anchor':'middle',class:'side-label'});label.textContent=side;map.append(label)}
  for(const r of visibleDiagramRegions()){
-  const selected=state.records.has(r.id),active=state.active===r.id,enabled=inZoom(r),hasDetail=!r.detailZoom&&[...state.records.keys()].some(id=>lookup(id)?.parentId===r.id);
+  const selected=state.records.has(r.id),active=state.active===r.id,enabled=inZoom(r),hasDetail=!r.detailZoom&&[...state.records.keys()].some(id=>lookup(id)?.parentIds?.includes(r.id));
   const attrs={d:r.d,transform:r.transform,class:'anatomy'+(selected?' selected':'')+(active?' active':'')+(enabled?'':' context')+(hasDetail?' has-detail':''),'data-region':r.id};if(enabled)Object.assign(attrs,{tabindex:'0',role:'button','aria-label':r.name+(hasDetail?'（包含已记录细分部位）':''),'aria-pressed':selected?'true':'false'});else attrs['aria-hidden']='true';const path=mk('path',attrs);
   if(selected)path.style.setProperty('--region-fill',scoreColor(state.records.get(r.id).score));
   if(!enabled){map.append(path);continue;}
@@ -222,12 +297,12 @@ function renderMap(){
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
 }
 function renderDetailLabels(map,mk){
- const title=mk('text',{x:150,y:15,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});const viewName=state.zoom==='headDetail'?(state.view==='front'?'头面部 · 正面':'头部 · 背面'):state.zoom.endsWith('Hand')?(state.zoom.startsWith('left')?'左手':'右手')+(state.view==='front'?' · 手掌侧':' · 手背侧'):(state.zoom.startsWith('left')?'左足':'右足')+(state.view==='front'?' · 足背侧':' · 足跟侧');title.textContent=viewName;map.append(title);if(state.zoom==='headDetail'){for(const [x,label] of [[31,state.view==='front'?'右侧':'左侧'],[269,state.view==='front'?'左侧':'右侧']]){const sideLabel=mk('text',{x,y:39,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});sideLabel.textContent=label;map.append(sideLabel)}}
- for(const r of visibleDiagramRegions()){if(!r.label)continue;const [x,y]=r.label;const label=mk('text',{x:r.transform?300-x:x,y,'text-anchor':'middle',class:'detail-label','aria-hidden':'true'});let name=r.name.replace(/^[左右]/,'').split(' / ')[0];if(name==='拇指根部')name='拇指根';const shortLabels={大脚趾:'1趾',第二脚趾:'2趾',第三脚趾:'3趾',第四脚趾:'4趾',小脚趾:'5趾',后踝内侧:'内踝',后踝外侧:'外踝',跟腱区域:'跟腱',太阳穴:'颞部'};name=shortLabels[name]||name;if(name.length>5)name=name.slice(0,5);label.textContent=name;map.append(label)}
+ const title=mk('text',{x:150,y:15,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});const joint=jointKinds.find(j=>state.zoom.endsWith(j));const viewName=state.zoom==='headDetail'?(state.view==='front'?'头面部 · 正面':'头部 · 背面'):state.zoom==='torsoDetail'?(state.view==='front'?'胸腹细分 · 正面':'脊背细分 · 背面'):joint?(state.zoom.startsWith('left')?'左':'右')+({Shoulder:'肩',Elbow:'肘',Hip:'髋',Knee:'膝'}[joint])+'关节周围 · '+(state.view==='front'?'正面':'背面'):state.zoom.endsWith('Hand')?(state.zoom.startsWith('left')?'左手':'右手')+(state.view==='front'?' · 手掌侧':' · 手背侧'):(state.zoom.startsWith('left')?'左足':'右足')+(state.view==='front'?' · 足背侧':' · 足跟侧');title.textContent=viewName;map.append(title);if(state.zoom==='headDetail'||state.zoom==='torsoDetail'){for(const [x,label] of [[31,state.view==='front'?'右侧':'左侧'],[269,state.view==='front'?'左侧':'右侧']]){const sideLabel=mk('text',{x,y:39,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});sideLabel.textContent=label;map.append(sideLabel)}}
+ for(const r of visibleDiagramRegions()){if(!r.label)continue;const [x,y]=r.label;const label=mk('text',{x:r.transform?300-x:x,y,'text-anchor':'middle',class:'detail-label','aria-hidden':'true'});let name=r.short||r.name.replace(/^[左右]/,'').split(' / ')[0];if(name==='拇指根部')name='拇指根';const shortLabels={大脚趾:'1趾',第二脚趾:'2趾',第三脚趾:'3趾',第四脚趾:'4趾',小脚趾:'5趾',后踝内侧:'内踝',后踝外侧:'外踝',跟腱区域:'跟腱',太阳穴:'颞部'};name=shortLabels[name]||name;if(name.length>5)name=name.slice(0,5);label.textContent=name;map.append(label)}
  if(state.zoom==='headDetail'&&state.view==='front'){map.append(mk('path',{d:'M104 131q10 -5 20 0 M176 131q10 -5 20 0 M149 138l-5 36 10 3 M134 219q16 4 32 0',class:'detail-stroke','aria-hidden':'true'}))}
 }
 function setZoom(value){state.zoom=value;renderMap();renderRegionPicker()}
-function renderDetailNavigation(){const box=el('detailShortcuts'),hint=el('detailHint');box.replaceChildren();const labels={headDetail:'头面部细分',leftHand:'左手细分',rightHand:'右手细分',leftFoot:'左足细分',rightFoot:'右足细分'};let options=[];if(state.zoom==='full')options=detailZooms;else if(state.zoom==='head')options=['headDetail'];else if(state.zoom==='leftArm')options=['leftHand'];else if(state.zoom==='rightArm')options=['rightHand'];else if(state.zoom==='legs')options=['leftFoot','rightFoot'];box.hidden=!options.length;for(const z of options){const btn=document.createElement('button');btn.type='button';btn.textContent=labels[z];btn.onclick=()=>setZoom(z);box.append(btn)}hint.hidden=!isDetailZoom();hint.textContent=state.zoom==='headDetail'?'精细示意图 · 可选择额头、眼周、面颊等具体位置。':state.zoom.endsWith('Hand')?'手指朝上示意；正面为手掌侧，背面为手背侧。':state.view==='front'?'足背及足趾示意；背面切换可记录足跟。':'足跟及后踝示意；正面切换可记录足背和足趾。';el('childHint').hidden=isDetailZoom()||![...state.records.keys()].some(id=>lookup(id)?.detailZoom&&lookup(id).view===state.view);el('mapHint').textContent=isDetailZoom()?'精细部位可单独评估；同一疼痛请尽量避免重复标记大区与细分部位。':'左右侧以你自身为准；可跨视图选择多个部位。'}
+function renderDetailNavigation(){const box=el('detailShortcuts'),hint=el('detailHint');box.replaceChildren();const labels={headDetail:'头面部细分',leftHand:'左手细分',rightHand:'右手细分',leftFoot:'左足细分',rightFoot:'右足细分',torsoDetail:'胸腹 / 脊背细分',leftShoulder:'左肩细分',rightShoulder:'右肩细分',leftElbow:'左肘细分',rightElbow:'右肘细分',leftHip:'左髋细分',rightHip:'右髋细分',leftKnee:'左膝细分',rightKnee:'右膝细分'};let options=[];if(state.zoom==='full')options=['headDetail','torsoDetail','leftHand','rightHand','leftFoot','rightFoot'];else if(state.zoom==='trunk')options=['torsoDetail','leftShoulder','rightShoulder','leftHip','rightHip'];else if(state.zoom==='head')options=['headDetail'];else if(state.zoom==='leftArm')options=['leftShoulder','leftElbow','leftHand'];else if(state.zoom==='rightArm')options=['rightShoulder','rightElbow','rightHand'];else if(state.zoom==='legs')options=['leftHip','rightHip','leftKnee','rightKnee','leftFoot','rightFoot'];box.hidden=!options.length;for(const z of options){const btn=document.createElement('button');btn.type='button';btn.textContent=labels[z];btn.onclick=()=>setZoom(z);box.append(btn)}hint.hidden=!isDetailZoom();hint.textContent=state.zoom==='headDetail'?'精细示意图 · 可选择额头、眼周、面颊等具体位置。':state.zoom==='torsoDetail'?(state.view==='front'?'胸部及腹部九区示意；左右以自身为准。':'脊背表面分区 · 按颈、胸、腰及骶尾区域记录，不指认具体椎骨节段。'):jointKinds.some(j=>state.zoom.endsWith(j))?'关节周围示意 · 内侧朝身体中线，外侧远离中线。':state.zoom.endsWith('Hand')?'手指朝上示意；正面为手掌侧，背面为手背侧。':state.view==='front'?'足背及足趾示意；背面切换可记录足跟。':'足跟及后踝示意；正面切换可记录足背和足趾。';el('childHint').hidden=isDetailZoom()||![...state.records.keys()].some(id=>lookup(id)?.detailZoom&&lookup(id).view===state.view);el('mapHint').textContent=isDetailZoom()?'精细部位可单独评估；同一疼痛请尽量避免重复标记大区与细分部位。':'左右侧以你自身为准；可跨视图选择多个部位。'}
 function renderRegionPicker(){const picker=el("regionPicker");picker.replaceChildren();const blank=document.createElement("option");blank.value="";blank.textContent="从部位列表选择…";picker.append(blank);for(const r of visibleDiagramRegions().filter(inZoom)){const opt=document.createElement("option");opt.value=r.id;opt.textContent=r.name+(state.records.has(r.id)?"（已选）":"");picker.append(opt)}picker.value="";}
 function renderList(){
  el('count').textContent='已选 '+state.records.size+' 个部位';el('reset').disabled=!state.records.size;el('mobileCount').textContent=state.records.size+' 个部位';el('goAssessment').disabled=!state.active;renderRegionPicker();
