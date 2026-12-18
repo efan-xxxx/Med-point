@@ -28,6 +28,47 @@
 .body-detail{stroke:#7c959a;opacity:.78;stroke-width:.75}
 .landmark{stroke:#829da2;opacity:.66;stroke-width:.7}
 @media(max-width:480px){.nrs-reference{grid-template-columns:repeat(3,minmax(0,1fr))}.nrs-ruler{gap:2px}.nrs-band{padding:6px 4px}.nrs-band small{font-size:10px}}
+
+/* Pictorial NRS: numeric rating is primary; faces are illustrative anchors. */
+.nrs-visual{padding:12px;border:1px solid #e0e9ea;border-radius:14px;background:linear-gradient(180deg,#fff,#f8faf9)}
+.nrs-reference{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 14px}
+.nrs-band{border:0;border-top:3px solid var(--score-color);border-radius:6px;background:#f0f5f4;padding:6px 3px;text-align:center;line-height:1.25}
+.nrs-band strong{font-size:11px;margin:0 0 3px}
+.nrs-band span{display:block;font-size:12px;font-weight:700}
+.nrs-band small{display:none}
+.nrs-faces{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));align-items:start;margin:0 -2px 10px}
+.nrs-face{border:1px solid transparent;background:transparent;border-radius:9px;min-width:0;padding:3px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.nrs-face:hover,.nrs-face[aria-pressed=true]{border-color:var(--teal);background:#e8f4f2}
+.nrs-face svg{width:clamp(27px,4vw,48px);height:auto;display:block}
+.nrs-face span{font-size:11px;font-weight:600;line-height:1.2;text-align:center}
+.nrs-face:first-child,.nrs-face:last-child{grid-column:span 1}
+.nrs-faces{display:flex;justify-content:space-between;gap:3px}
+.nrs-face{flex:1}
+.nrs-ruler{display:block;height:9px;margin:0 calc(100% / 22) 2px;border-radius:99px;background:linear-gradient(90deg,#a7d8c3 0%,#88c69d 24%,#d5c97b 42%,#e1ae69 58%,#dc8b70 76%,#c65e61 100%);box-shadow:inset 0 1px 2px #17344514}
+.nrs{gap:3px;position:relative}
+.nrs button{background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 0;min-height:39px;font-size:14px;font-weight:750}
+.nrs button::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:8px;height:8px;border:1px solid #fff;border-radius:50%;background:var(--score-color)}
+.nrs button[aria-pressed=true]{background:var(--score-color);border:2px solid #244e56;box-shadow:0 0 0 1px white;padding:7px 0}
+.nrs button[aria-pressed=true]::before{width:15px;height:15px;top:-14px;box-shadow:0 0 0 1px #244e56;border:2px solid #fff}
+.nrs-descriptions{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin:4px 0 0;padding-top:8px;border-top:1px solid #e1e9e9}
+.nrs-description{font-size:11px;text-align:center;line-height:1.45;color:#536c75;min-width:0;padding:4px 1px;border-radius:5px;overflow-wrap:anywhere}
+.nrs-description strong{display:none}
+.nrs-description.current{color:#173445;font-weight:650;background:#e4efed;outline:1px solid #a1c6c2}
+.nrs-status{margin-top:12px;line-height:1.5}
+.nrs-status-detail{display:block;font-weight:400;font-size:12px;margin-top:2px;color:#536c75}
+@media(max-width:530px){
+ .nrs-visual{padding:9px 7px}
+ .nrs-reference{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:11px}
+ .nrs-band{padding:5px 1px}
+ .nrs-band strong{font-size:10px}
+ .nrs-band span{font-size:11px}
+ .nrs-face svg{width:36px;max-width:100%}
+ .nrs-face span{font-size:10px}
+ .nrs button{min-height:38px;font-size:12px;min-width:0}
+ .nrs-descriptions{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .nrs-description{font-size:11px;text-align:left;display:flex;align-items:baseline;gap:3px;padding:3px}
+ .nrs-description strong{display:inline;flex:none;color:#284750;min-width:16px}
+}
 </style>
 </head>
 <body>
@@ -35,7 +76,7 @@
 <main class="shell"><div class="notice"><span class="notice-icon" aria-hidden="true">⚠️</span><span id="noticeText">本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</span></div>
 <section class="intro"><h1>哪里不舒服？</h1><p>在人体图上选择疼痛区域，分别记录感受，让症状更容易被理解。</p></section>
 <div class="layout">
-<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option><option value="torsoDetail">胸腹 / 脊背细分</option></optgroup><optgroup label="关节周围细分"><option value="leftShoulder">左肩细分</option><option value="rightShoulder">右肩细分</option><option value="leftElbow">左肘细分</option><option value="rightElbow">右肘细分</option><option value="leftHip">左髋细分</option><option value="rightHip">右髋细分</option><option value="leftKnee">左膝细分</option><option value="rightKnee">右膝细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#e0ecec;border:1px solid #a2bcc1"></i>0 无痛</span><span><i class="dot" style="--dot:#ade0dd"></i>1–3 轻度</span><span><i class="dot" style="--dot:#efc58e"></i>4–6 中度</span><span><i class="dot" style="--dot:#dc958b"></i>7–9 重度</span><span><i class="dot" style="--dot:#cf8079"></i>10 最剧烈</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
+<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option><option value="torsoDetail">胸腹 / 脊背细分</option></optgroup><optgroup label="关节周围细分"><option value="leftShoulder">左肩细分</option><option value="rightShoulder">右肩细分</option><option value="leftElbow">左肘细分</option><option value="rightElbow">右肘细分</option><option value="leftHip">左髋细分</option><option value="rightHip">右髋细分</option><option value="leftKnee">左膝细分</option><option value="rightKnee">右膝细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#a7d8c3;border:1px solid #a2bcc1"></i>0 无痛</span><span><i class="dot" style="--dot:#88c69d"></i>1–3 轻度</span><span><i class="dot" style="--dot:#e1ae69"></i>4–6 中度</span><span><i class="dot" style="--dot:#d47770"></i>7–9 重度</span><span><i class="dot" style="--dot:#c65e61"></i>10 最剧烈</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
 <div class="stack"><section class="card" aria-labelledby="assessmentHeading"><div class="card-head"><h2 id="assessmentHeading">疼痛评估</h2><button id="removeCurrent" class="textbtn" hidden>移除此部位 ×</button></div><div id="recordNavigation" class="record-navigation" hidden><label for="recordPicker" class="visually-hidden">选择已记录部位</label><button id="prevRecord" aria-label="上一个部位" title="上一个部位">‹</button><select id="recordPicker" aria-label="选择已记录部位"></select><button id="nextRecord" aria-label="下一个部位" title="下一个部位">›</button></div><div id="assessment"></div><div id="assessmentActions" class="assessment-actions" hidden><button id="backToMap" class="secondary">← 继续定位</button><button id="nextIncomplete" class="primary">查看摘要 →</button></div></section>
 <section class="card" aria-labelledby="summaryHeading"><div class="card-head"><h2 id="summaryHeading">症状摘要</h2><button class="primary" id="copy" disabled><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="7" y="6" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 14H4a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2" stroke="currentColor" stroke-width="1.5"/></svg>复制摘要</button></div><p class="summary-note">只展示已记录的信息；未填写的项目单独列出，不代表没有相关症状。</p><div class="summary empty" id="summary" role="region" aria-label="实时症状摘要">选择部位后，症状记录将在此显示。</div><p id="reportDisclaimer" class="report-disclaimer" hidden>⚠️ 本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</p></section></div></div>
 <footer class="footer"><span>刷新或关闭页面将清除当前记录。</span><button id="reset" class="textbtn" disabled>清空所有记录</button></footer></main><nav class="mobile-nav" aria-label="快速跳转"><button id="goMap"><strong>定位</strong><span id="mobileCount">0 个部位</span></button><button id="goAssessment"><strong>评估</strong><span>当前部位</span></button><button id="goSummary"><strong>摘要</strong><span>查看与复制</span></button></nav><div class="toast" id="toast" role="status" hidden></div>
@@ -247,7 +288,7 @@ const RADIATION_ROLE='自述由其他部位放射至此';
 const state={view:'front',zoom:'full',batch:false,active:null,records:new Map()};
 const lookup=id=>regions.find(r=>r.id===id);
 const initial=()=>({score:null,role:'',radiationSource:null,types:[],onset:'',onsetDetail:'',frequency:'',episode:'',change:'',impact:'',factors:[],associated:[],notes:''});
-const scoreColor=n=>n===null?'#65adae':n===0?'#e0ecec':n<=3?'#ade0dd':n<=6?'#efc58e':n<=9?'#dc958b':'#cf8079';
+const scoreColor=n=>n===null?'#65adae':nrsChartColors[n];
 const nrsBands=[
  {min:0,max:0,range:'0',label:'无痛',hint:'没有疼痛感'},
  {min:1,max:3,range:'1–3',label:'轻度',hint:'痛感较轻'},
@@ -255,6 +296,28 @@ const nrsBands=[
  {min:7,max:9,range:'7–9',label:'重度',hint:'痛感强烈'},
  {min:10,max:10,range:'10',label:'最剧烈',hint:'能想象的最严重疼痛'}
 ];
+const nrsDescriptions=[
+ '完全无痛','仅有微弱痛感','轻微且容易忽略','偶尔分散注意','痛感明显，仍可活动','可能打断部分活动','较难忽略，活动可能受限','强烈疼痛，可能明显影响活动','很难进行日常活动','疼痛极难忍受','能想象的最严重疼痛'
+];
+// Original pictorial anchors support self-report; they are not a validated standalone faces scale.
+const nrsChartColors=['#a7d8c3','#99cfad','#88c69d','#a5c77e','#c7cb79','#dfc47b','#e1ae69','#e09c6e','#dc8b70','#d47770','#c65e61'];
+const nrsFaces=[
+ [0,'无痛','M15 28 Q24 38 33 28','M13 19 Q17 16 20 19 M28 19 Q31 16 35 19'],
+ [2,'有点痛','M16 29 Q24 34 32 29','M13 18 Q17 16 20 18 M28 18 Q31 16 35 18'],
+ [4,'疼痛明显','M16 30 L32 30','M13 18 L20 20 M28 20 L35 18'],
+ [6,'较痛','M16 33 Q24 25 32 33','M13 17 L20 21 M28 21 L35 17'],
+ [8,'很痛','M15 35 Q24 25 33 35','M13 16 L20 21 M28 21 L35 16'],
+ [10,'剧烈痛','M14 36 Q24 23 34 36','M12 16 L20 21 M28 21 L36 16']
+];
+function createNrsFace(score,mouth,brows){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ const add=(type,attrs)=>{const el=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);svg.append(el)};
+ add('circle',{cx:24,cy:24,r:21,fill:nrsChartColors[score],stroke:'#3d5651','stroke-width':1.5});
+ const line={fill:'none',stroke:'#304540','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'};
+ add('path',{d:brows,...line});if(score<8){for(const x of [17,31])add('circle',{cx:x,cy:23,r:2.05,fill:'#304540'})}else add('path',{d:'M14 22 L20 24 L14 26 M34 22 L28 24 L34 26',...line});
+ add('path',{d:mouth,...line});if(score===10)add('path',{d:'M12 27 Q8 32 12 34 Q16 34 12 27Z M36 27 Q32 32 36 34 Q40 34 36 27Z',fill:'#f5f8ff',stroke:'#687f85','stroke-width':.7});
+ return svg;
+}
 const nrsBand=n=>n===null?null:nrsBands.find(b=>n>=b.min&&n<=b.max);
 const scaleText=n=>n===null?'尚未评分。请选择最符合当前感受的数字。':n+' / 10 · '+nrsBand(n).label+'（'+nrsBand(n).hint+'）';
 function addRecord(id){
@@ -378,15 +441,20 @@ function renderAssessment(){
  if(!state.active){area.innerHTML='<div class="assessment-empty"><div><div class="empty-icon"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><strong>请选择疼痛部位</strong><p>点击人体图中的位置，即可填写该部位的疼痛情况。</p></div></div>';return}
  const id=state.active,r=state.records.get(id),region=lookup(id);
  const heading=document.createElement('div');heading.style.cssText='display:flex;align-items:center;gap:8px;margin:-4px 0 16px';const title=document.createElement('strong');title.textContent=region.name;title.style.fontSize='19px';const side=document.createElement('span');side.className='tag-count';side.textContent=(region.view==='front'?'正面':'背面')+(region.detailZoom?' · 细分':'');const progress=document.createElement('span');progress.id='currentProgress';progress.className='record-progress';heading.append(title,side,progress);area.append(heading);
- const scale=document.createElement('div');const intro=document.createElement('p');intro.className='nrs-intro';intro.textContent='请按此部位当前的主观痛感选择 0–10 的整数。0 表示完全无痛，10 表示你能想象的最严重疼痛。';
+ const scale=document.createElement('div');const intro=document.createElement('p');intro.className='nrs-intro';intro.textContent='请选择此部位当前的痛感。表情和文字帮助理解分值，按你自己的感受评分。';
+ const visual=document.createElement('div');visual.className='nrs-visual';
  const ruler=document.createElement('div');ruler.className='nrs-ruler';ruler.setAttribute('aria-hidden','true');
  const scoreRow=document.createElement('div');scoreRow.className='nrs';scoreRow.setAttribute('role','group');scoreRow.setAttribute('aria-label','NRS 疼痛数字评分');
+ const faces=document.createElement('div');faces.className='nrs-faces';faces.setAttribute('role','group');faces.setAttribute('aria-label','直观表情评分参考');
+ const descriptions=document.createElement('div');descriptions.className='nrs-descriptions';descriptions.setAttribute('aria-label','每个分值的文字说明');
  const status=document.createElement('div');status.className='nrs-status';status.setAttribute('aria-live','polite');
  const reference=document.createElement('div');reference.className='nrs-reference';reference.setAttribute('aria-label','疼痛分级参考');
- for(const band of nrsBands){const card=document.createElement('div');card.className='nrs-band';card.style.setProperty('--score-color',scoreColor(band.max));card.dataset.min=band.min;card.dataset.max=band.max;const range=document.createElement('strong');range.textContent=band.range+' 分';const label=document.createElement('span');label.textContent=band.label;const hint=document.createElement('small');hint.textContent=band.hint;card.append(range,label,hint);reference.append(card)}
- const updateScale=()=>{[...scoreRow.children].forEach((btn,n)=>btn.setAttribute('aria-pressed',String(r.score===n)));[...reference.children].forEach(card=>card.classList.toggle('current',r.score!==null&&r.score>=Number(card.dataset.min)&&r.score<=Number(card.dataset.max)));status.textContent=scaleText(r.score);status.style.setProperty('--status-color',scoreColor(r.score))};
- for(let i=0;i<=10;i++){const tick=document.createElement('span');tick.style.setProperty('--score-color',scoreColor(i));ruler.append(tick);const b=document.createElement('button');b.type='button';b.textContent=i;b.style.setProperty('--score-color',scoreColor(i));b.setAttribute('aria-label','NRS '+i+' 分');b.onclick=()=>{setField(id,'score',r.score===i?null:i);updateScale();renderMap();renderList();renderSummary()};scoreRow.append(b)}
- const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span>完全无痛</span><span>最严重的疼痛</span>';const note=document.createElement('p');note.className='nrs-note';note.textContent='分级仅为自我描述参考，不是病情严重度或急诊风险分级；活动、睡眠影响应另行记录。再次点击已选数字可取消评分。';scale.append(intro,ruler,scoreRow,labels,reference,status,note);updateScale();area.append(field('疼痛强度 · NRS 数字评分量表',scale),field('疼痛性质 · 可多选',choose(id,'types',types)));
+ for(const band of nrsBands){const card=document.createElement('div');card.className='nrs-band';card.style.setProperty('--score-color',nrsChartColors[band.max]);card.dataset.min=band.min;card.dataset.max=band.max;const range=document.createElement('strong');range.textContent=band.range+' 分';const label=document.createElement('span');label.textContent=band.label;card.append(range,label);reference.append(card)}
+ const updateScale=()=>{[...scoreRow.children].forEach((btn,n)=>btn.setAttribute('aria-pressed',String(r.score===n)));[...faces.children].forEach(btn=>btn.setAttribute('aria-pressed',String(r.score!==null&&r.score===Number(btn.dataset.score))));[...descriptions.children].forEach((desc,n)=>desc.classList.toggle('current',r.score===n));[...reference.children].forEach(card=>card.classList.toggle('current',r.score!==null&&r.score>=Number(card.dataset.min)&&r.score<=Number(card.dataset.max)));status.replaceChildren(document.createTextNode(scaleText(r.score)));if(r.score!==null){const d=document.createElement('span');d.className='nrs-status-detail';d.textContent='参考：'+nrsDescriptions[r.score];status.append(d)}status.style.setProperty('--status-color',r.score===null?'#c4d8db':nrsChartColors[r.score])};
+ const selectScore=n=>{setField(id,'score',r.score===n?null:n);updateScale();renderMap();renderList();renderSummary()};
+ for(const [n,label,mouth,brows] of nrsFaces){const face=document.createElement('button');face.type='button';face.className='nrs-face';face.dataset.score=n;face.setAttribute('aria-label','表情参考 '+n+' 分：'+label);face.append(createNrsFace(n,mouth,brows));const caption=document.createElement('span');caption.textContent=label;face.append(caption);face.onclick=()=>selectScore(n);faces.append(face)}
+ for(let i=0;i<=10;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.style.setProperty('--score-color',nrsChartColors[i]);b.setAttribute('aria-label','NRS '+i+' 分');b.setAttribute('aria-describedby','nrs-description-'+i);b.onclick=()=>selectScore(i);scoreRow.append(b);const d=document.createElement('div');d.className='nrs-description';d.id='nrs-description-'+i;const num=document.createElement('strong');num.textContent=i+' ·';const text=document.createElement('span');text.textContent=nrsDescriptions[i];d.append(num,text);descriptions.append(d)}
+ const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span>0 · 完全无痛</span><span>10 · 最严重的疼痛</span>';const note=document.createElement('p');note.className='nrs-note';note.textContent='表情和活动影响描述仅辅助理解，不是独立的表情评估量表，也不用于判断疾病或急诊风险。睡眠、活动影响请另行记录；再次点击已选数字可取消。';visual.append(reference,faces,ruler,scoreRow,labels,descriptions,status);scale.append(intro,visual,note);updateScale();area.append(field('疼痛强度 · NRS 数字评分量表',scale),field('疼痛性质 · 可多选',choose(id,'types',types)));
  const row=document.createElement('div');row.className='row2';row.append(selectField(id,'onset','起病时间'),selectField(id,'frequency','疼痛频率'));const details=document.createElement('input');details.type='text';details.id='onsetDetail';details.placeholder='例如：昨天傍晚、约 3 天前（选填）';details.value=r.onsetDetail;details.setAttribute('aria-label','具体起病时间');details.addEventListener('input',()=>{setField(id,'onsetDetail',details.value);renderSummary()});const row2=document.createElement('div');row2.className='row2';row2.append(selectField(id,'episode','单次持续时间'),selectField(id,'change','疼痛变化趋势'));area.append(row,field('诱发或缓解因素 · 可多选',choose(id,'factors',factors)),field('伴随症状 · 可多选',choose(id,'associated',associated)));const extra=document.createElement('details');extra.id='advanced';extra.className='advanced';extra.open=Boolean(r.role||r.onsetDetail||r.episode||r.change||r.impact);const extraTitle=document.createElement('summary');extraTitle.textContent='补充病情（选填）';const radiation=document.createElement('div');radiation.id='radiationField';radiation.className='radiation-field';extra.append(extraTitle,selectField(id,'role','部位关系'),radiation,field('具体起病时间',details),row2,selectField(id,'impact','日常生活影响'));area.append(extra);renderRadiationField(id);
  const notes=document.createElement('textarea');notes.id='notes';notes.placeholder='例如：从哪里向哪里延伸、具体诱发动作、其他伴随症状（选填）';notes.value=r.notes;notes.setAttribute('aria-label','补充描述');notes.addEventListener('input',()=>{setField(id,'notes',notes.value);renderSummary()});area.append(field('补充描述',notes));
 }
