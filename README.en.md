@@ -4,12 +4,14 @@
 
 Med Point is an interactive, two-dimensional body-map tool for pain localization, symptom assessment, and structured symptom summaries. It helps users organize self-reported pain into clear, factual records for communication with clinicians or AI assistants. It does not diagnose medical conditions or provide treatment or medication recommendations.
 
-Current version: **V0.5**. The application interface is currently in Simplified Chinese.
+Current version: **V0.6**. The application interface is currently in Simplified Chinese.
 
 ## Features
 
-- **Interactive body map:** 34 anterior and 31 posterior overview regions (65 total), plus 85 close-up targets (150 independently recordable regions including both overlapping levels of detail). Left and right are defined from the patient's perspective, with multi-region selection.
+- **Interactive body map:** 34 anterior and 31 posterior overview regions (65 total), plus 203 close-up targets (268 independently recordable regions including both overlapping levels of detail). Left and right are defined from the patient's perspective, with multi-region selection.
 - **Regional zoom and close-ups:** Full-body, head and neck, torso, upper and lower limb views, plus dedicated face/head, left and right hand, and left and right foot illustrations. Fine targets include forehead, temples, eye areas, cheeks, nose, mouth, jaw, ears and posterior scalp; individual fingers, palm/back of hand and wrist; and individual toes, instep, forefoot, ankle, Achilles region and heel. Dashed outlines on the overview indicate existing close-up records; coarse and fine entries are not automatically merged.
+- **Detailed torso and back maps:** Nine anterior abdominal regions and seven chest regions; posterior surface regions around the neck, thoracic and lumbar spine, sacrum and coccyx (38 targets total). These do not identify individual vertebrae or internal organs.
+- **Joint close-ups:** Dedicated left and right shoulder, elbow, hip and knee diagrams in anterior and posterior views, with five surface areas per view (80 additional targets), including medial, lateral and adjacent areas.
 - **Independent pain assessments:** Record a Numerical Rating Scale (NRS) score from 0 to 10, pain quality, onset, frequency, aggravating or relieving factors, associated symptoms, and free-text details for each selected area.
 - **Optional symptom details:** Specify the primary or other painful areas, self-reported radiation, more precise onset time, episode duration, changes over time, and impact on daily life.
 - **Self-reported radiation links:** Explicitly connect a reported source and destination. A dashed line in the same view represents the user's reported connection, not an actual anatomical transmission pathway. Connections across views are displayed as text.
@@ -31,7 +33,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## How to Use
 
-1. Select the anterior or posterior view, then click one or more painful areas on the body map or select them from the region list. Choose a zoom or close-up shortcut for more precise selection. Avoid recording the same pain twice at both the coarse and fine levels.
+1. Select the anterior or posterior view, then click one or more painful areas on the body map or select them from the region list. Choose a zoom or close-up shortcut for more precise selection, or select torso/back and individual joints directly from the zoom menu. Avoid recording the same pain twice at both the coarse and fine levels.
 2. Optionally enable batch selection to mark several areas first, then start the assessment. Use the record selector, previous/next controls, or the next-incomplete shortcut to navigate. Information that is unknown or uncertain can be left blank.
 3. If you personally experience pain radiating from one area to another, first mark both areas. Edit the destination, expand the optional symptom details, select the self-reported radiation relationship, and specify the previously marked source. A shortcut below the body map is also available. Removing the source or changing the destination's relationship clears the connection.
 4. Review the live symptom summary and select the copy button to share it with a clinician or AI assistant.
@@ -47,7 +49,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## Development & Testing
 
-The `test.cjs` script uses Playwright for automated browser regression testing. It covers 65 overview regions and 85 close-up targets, regional zoom, left/right orientation, overview indicators, batch selection, record navigation, entry progress, independent records, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
+The `test.cjs` script uses Playwright for automated browser regression testing. It covers 65 overview regions and 203 close-up targets, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, entry progress, independent records, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
 
 With Node.js installed, run the following in the project directory:
 
@@ -73,6 +75,7 @@ Optional environment variables:
 | V0.3 | Refined body-map visuals, regional zoom, self-reported radiation links |
 | V0.4 | Batch selection, quick assessment navigation, entry progress, compact summaries |
 | V0.5 | Detailed head/face, hand and foot maps; 150 hierarchical recording targets |
+| V0.6 | Detailed torso, back and bilateral shoulder, elbow, hip and knee maps; 268 hierarchical recording targets |
 
 ## Medical Disclaimer
 
