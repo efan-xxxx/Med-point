@@ -4,7 +4,7 @@
 
 Med Point is an interactive, two-dimensional body-map tool for pain localization, symptom assessment, and structured symptom summaries. It helps users organize self-reported pain into clear, factual records for communication with clinicians or AI assistants. It does not diagnose medical conditions or provide treatment or medication recommendations.
 
-Current version: **V0.8**. The application interface is currently in Simplified Chinese.
+Current version: **V0.9**. The application interface is currently in Simplified Chinese.
 
 ## Features
 
@@ -13,6 +13,7 @@ Current version: **V0.8**. The application interface is currently in Simplified 
 - **Detailed torso and back maps:** Nine anterior abdominal regions and seven chest regions; posterior surface regions around the neck, thoracic and lumbar spine, sacrum and coccyx (38 targets total). These do not identify individual vertebrae or internal organs.
 - **Joint close-ups:** Dedicated left and right shoulder, elbow, hip and knee diagrams in anterior and posterior views, with five surface areas per view (80 additional targets), including medial, lateral and adjacent areas.
 - **Visual NRS reference:** Interactive continuous green-to-red 0–10 scale, six original clickable illustrative faces, text guidance for all 11 scores, and five descriptive groups (0 no pain, 1–3 mild, 4–6 moderate, 7–9 severe, 10 worst imaginable pain). Selection highlights the appropriate band and body region and adds the score and descriptor to the summary. This is a self-reported intensity reference, not a clinical severity or emergency-risk assessment. Illustrative faces and functional examples help interpret the numbers and are not a validated standalone faces scale.
+- **Refined foot illustrations:** More natural dorsal and posterior foot contours, individual toe and nail shapes, ankle and heel landmarks, plus subtle warm skin-tone shading. Both sides remain correctly mirrored with all existing interactive regions preserved.
 - **Refined full-body illustration:** Updated anterior and posterior vector silhouettes, facial and limb details, surface landmarks, and subtle shading, preserving the original interactive regions and close-ups.
 - **Independent pain assessments:** Record a Numerical Rating Scale (NRS) score from 0 to 10, pain quality, onset, frequency, aggravating or relieving factors, associated symptoms, and free-text details for each selected area.
 - **Optional symptom details:** Specify the primary or other painful areas, self-reported radiation, more precise onset time, episode duration, changes over time, and impact on daily life.
@@ -51,7 +52,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## Development & Testing
 
-The `test.cjs` script uses Playwright for automated browser regression testing. It covers 65 overview regions and 203 close-up targets, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
+The `test.cjs` script uses Playwright for automated browser regression testing. It covers 65 overview regions and 203 close-up targets, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, foot contours and mirrored orientation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
 
 With Node.js installed, run the following in the project directory:
 
@@ -80,6 +81,7 @@ Optional environment variables:
 | V0.6 | Detailed torso, back and bilateral shoulder, elbow, hip and knee maps; 268 hierarchical recording targets |
 | V0.7 | Visual NRS grading reference; refined anterior and posterior body illustrations |
 | V0.8 | Pictorial NRS with six faces, a continuous color ruler, 11 score descriptions and responsive layout |
+| V0.9 | More natural dorsal foot and heel illustrations; all 268 hierarchical targets retained |
 
 ## Scale References
 
