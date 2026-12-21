@@ -69,6 +69,15 @@
  .nrs-description{font-size:11px;text-align:left;display:flex;align-items:baseline;gap:3px;padding:3px}
  .nrs-description strong{display:inline;flex:none;color:#284750;min-width:16px}
 }
+
+/* Warm, lightly shaded anatomical foot diagrams; retain visible hit-area boundaries. */
+.foot-map .anatomy:not(.selected){fill:url(#footSkin);stroke:#aa9a8e;stroke-width:1.05}
+.foot-map .anatomy:not(.selected):hover,.foot-map .anatomy:not(.selected):focus-visible{fill:#b9dedc;stroke:#147b83;stroke-width:2}
+.foot-map .detail-label{fill:#3c4849;stroke:#f9f0e7;stroke-width:2.2;paint-order:stroke fill;font-size:10.7px}
+.foot-line,.foot-tendon,.foot-nail{vector-effect:non-scaling-stroke;pointer-events:none}
+.foot-line{stroke:#9f8272;stroke-width:.85;opacity:.55;fill:none;stroke-linecap:round}
+.foot-tendon{stroke:#af9482;stroke-width:.9;opacity:.37;fill:none;stroke-linecap:round}
+.foot-nail{fill:#fff3ed;fill-opacity:.65;stroke:#a98d7e;stroke-width:.75;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -179,25 +188,27 @@ const handPieces=[
  ['ring','无名指','M152 170 L155 78 Q155 44 171 44 Q187 44 187 78 L186 170Z',[171,110]],
  ['little','小指','M186 170 L190 111 Q192 85 207 87 Q221 89 218 113 L208 170Z',[204,131]]
 ];
+// Dorsal foot illustration: curved malleoli, instep, metatarsal contour and individual toes.
 const footFront=[
- ['ankle-medial','踝内侧','M99 45 L147 45 L147 112 L99 132 Q88 93 99 45Z',[121,84]],
- ['ankle-lateral','踝外侧','M147 45 L190 45 Q199 97 188 132 L147 112Z',[169,84]],
- ['instep-medial','足背内侧','M99 132 L147 112 L145 204 L84 208 Q87 169 99 132Z',[116,168]],
- ['instep-lateral','足背外侧','M147 112 L188 132 Q207 176 210 208 L145 204Z',[176,168]],
- ['forefoot-medial','前足内侧','M84 208 L145 204 L142 260 L77 260 Q73 238 84 208Z',[111,232]],
- ['forefoot-lateral','前足外侧','M145 204 L210 208 Q219 238 214 260 L142 260Z',[178,232]],
- ['bigtoe','大脚趾','M77 260 L114 260 L114 291 Q113 313 96 313 Q77 313 77 294Z',[96,284]],
- ['secondtoe','第二脚趾','M114 260 L143 260 L143 294 Q142 314 129 314 Q115 314 114 294Z',[129,287]],
- ['thirdtoe','第三脚趾','M143 260 L169 260 L169 290 Q168 308 156 308 Q145 308 143 290Z',[156,282]],
- ['fourthtoe','第四脚趾','M169 260 L193 260 L193 285 Q193 302 181 302 Q171 302 169 285Z',[181,278]],
- ['littletoe','小脚趾','M193 260 L214 260 L217 281 Q217 296 205 296 Q195 296 193 281Z',[205,276]]
+ ['ankle-medial','踝内侧','M116 37 L153 37 C154 60 152 83 151 114 Q132 113 113 125 C106 110 104 94 107 78 Q116 57 116 37Z',[130,83]],
+ ['ankle-lateral','踝外侧','M153 37 L183 37 C184 56 190 69 194 82 Q201 103 188 125 Q169 114 151 114 C152 83 154 60 153 37Z',[174,83]],
+ ['instep-medial','足背内侧','M113 125 Q132 113 151 114 C149 145 147 180 146 202 Q119 200 94 210 C100 189 108 176 109 153 Q112 136 113 125Z',[128,164]],
+ ['instep-lateral','足背外侧','M151 114 Q169 114 188 125 C187 146 197 163 201 181 Q206 195 209 205 Q179 202 146 202 C147 180 149 145 151 114Z',[174,163]],
+ ['forefoot-medial','前足内侧','M94 210 Q119 200 146 202 L147 253 Q132 257 119 251 Q101 249 84 245 C81 233 87 218 94 210Z',[116,228]],
+ ['forefoot-lateral','前足外侧','M146 202 Q179 202 209 205 C215 217 218 229 212 238 Q202 237 193 243 Q182 245 171 248 Q160 251 147 253Z',[179,225]],
+ ['bigtoe','大脚趾','M84 245 Q101 249 119 251 C117 262 116 278 116 289 Q116 305 104 311 Q89 316 82 303 C75 293 78 281 80 270Z',[98,266]],
+ ['secondtoe','第二脚趾','M119 251 Q132 257 147 253 Q145 267 143 284 Q148 309 136 315 Q123 319 118 309 Q114 302 116 289 C116 278 117 262 119 251Z',[132,272]],
+ ['thirdtoe','第三脚趾','M147 253 Q160 251 171 248 Q174 260 170 276 L169 287 Q169 302 159 305 Q147 307 145 296 Q144 290 143 284 Q145 267 147 253Z',[158,270]],
+ ['fourthtoe','第四脚趾','M171 248 Q182 245 193 243 Q198 256 192 271 Q193 285 184 291 Q174 295 169 287 L170 276 Q174 260 171 248Z',[182,263]],
+ ['littletoe','小脚趾','M193 243 Q202 237 212 238 Q223 245 219 259 Q217 273 207 277 Q193 277 192 271 Q198 256 193 243Z',[206,254]]
 ];
+// Posterior heel and lower Achilles, with a rounded heel pad and distinct ankle prominences.
 const footBack=[
- ['achilles','跟腱区域','M131 47 L169 47 L171 174 Q150 191 129 174Z',[150,110]],
- ['ankle-medial','后踝内侧','M104 47 L131 47 L129 174 L99 188 Q83 147 104 47Z',[111,113]],
- ['ankle-lateral','后踝外侧','M169 47 L196 47 Q217 147 201 188 L171 174Z',[190,113]],
- ['heel-medial','足跟内侧','M99 188 L129 174 Q139 182 150 183 L150 286 Q116 286 103 259 Q90 232 99 188Z',[124,235]],
- ['heel-lateral','足跟外侧','M150 183 Q161 182 171 174 L201 188 Q210 232 197 259 Q184 286 150 286Z',[176,235]]
+ ['achilles','跟腱区域','M135 39 L165 39 C163 79 161 107 164 142 Q167 165 170 180 Q150 194 130 180 Q133 165 136 142 C139 107 137 79 135 39Z',[150,122]],
+ ['ankle-medial','后踝内侧','M114 39 L135 39 C137 79 139 107 136 142 Q133 165 130 180 Q117 185 101 190 C96 162 98 146 108 130 Q116 111 111 90 Q107 69 114 39Z',[116,152]],
+ ['ankle-lateral','后踝外侧','M165 39 L186 39 Q193 69 189 90 Q184 111 192 130 C202 146 204 162 199 190 Q183 185 170 180 Q167 165 164 142 C161 107 163 79 165 39Z',[184,152]],
+ ['heel-medial','足跟内侧','M101 190 Q117 185 130 180 Q141 187 150 187 L150 302 C123 304 99 289 94 264 Q89 229 97 207Z',[122,240]],
+ ['heel-lateral','足跟外侧','M150 187 Q159 187 170 180 Q183 185 199 190 L203 207 Q211 229 206 264 C201 289 177 304 150 302Z',[178,240]]
 ];
 for(const view of ['front','back'])for(const [side,handZoom,footZoom] of [['左','leftHand','leftFoot'],['右','rightHand','rightFoot']]){
  const handMirror=(view==='front'?side==='左':side==='右')?flip:'';
@@ -366,10 +377,10 @@ function selectRegion(id,{mapSelection=false,forceScroll=false}={}){addRecord(id
 function nextUnfilled(excludeCurrent=true){const ids=[...state.records.keys()],start=ids.indexOf(state.active);for(let offset=1;offset<=ids.length;offset++){const id=ids[(start+offset)%ids.length];if((!excludeCurrent||id!==state.active)&&basicProgress(state.records.get(id))<4)return id}return null}
 function beginAssessment(){const ids=[...state.records.keys()];if(!ids.length)return;const first=ids.find(id=>basicProgress(state.records.get(id))<4)||state.active||ids[0];selectRegion(first,{forceScroll:true})}
 function renderMap(){
- const map=el('bodyMap');map.replaceChildren();map.setAttribute('viewBox',zoomBox());el('zoomPicker').value=state.zoom;el('resetZoom').disabled=state.zoom==='full';map.parentElement.classList.toggle('zoomed',state.zoom!=='full');map.parentElement.classList.toggle('detail-view',isDetailZoom());renderDetailNavigation();
+ const map=el('bodyMap');map.replaceChildren();map.setAttribute('viewBox',zoomBox());el('zoomPicker').value=state.zoom;el('resetZoom').disabled=state.zoom==='full';map.parentElement.classList.toggle('zoomed',state.zoom!=='full');map.parentElement.classList.toggle('detail-view',isDetailZoom());map.parentElement.classList.toggle('foot-map',state.zoom.endsWith('Foot'));renderDetailNavigation();
  const ns='http://www.w3.org/2000/svg';
  const mk=(type,attrs)=>{const node=document.createElementNS(ns,type);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));return node};
- const defs=mk('defs',{});const grad=mk('linearGradient',{id:'skinTone',x1:'0%',x2:'100%',y1:'12%',y2:'80%'});for(const [offset,color] of [['0%','#e7f0f0'],['52%','#d7e7e9'],['100%','#bdd4d9']])grad.append(mk('stop',{'offset':offset,'stop-color':color}));const arrow=mk('marker',{id:'radiationHead',markerWidth:'7',markerHeight:'7',refX:'6',refY:'3.5',orient:'auto',markerUnits:'strokeWidth'});arrow.append(mk('path',{d:'M0 0 L7 3.5 L0 7 L1.6 3.5Z',fill:'#0d6f79'}));const bodyGrad=mk('linearGradient',{id:'bodyTone',gradientUnits:'userSpaceOnUse',x1:'38',x2:'262',y1:'80',y2:'155'});for(const [offset,color] of [['0%','#b9ccce'],['24%','#d6e3e3'],['46%','#e8efec'],['67%','#d6e1e0'],['100%','#adbec1']])bodyGrad.append(mk('stop',{offset,'stop-color':color}));const shade=mk('linearGradient',{id:'formShade',x1:'0%',x2:'100%'});shade.append(mk('stop',{offset:'0%','stop-color':'#94acad','stop-opacity':'0.35'}),mk('stop',{offset:'50%','stop-color':'#ffffff','stop-opacity':'0.05'}),mk('stop',{offset:'100%','stop-color':'#8fa3a5','stop-opacity':'0.3'}));defs.append(grad,bodyGrad,shade,arrow);map.append(defs);
+ const defs=mk('defs',{});const grad=mk('linearGradient',{id:'skinTone',x1:'0%',x2:'100%',y1:'12%',y2:'80%'});for(const [offset,color] of [['0%','#e7f0f0'],['52%','#d7e7e9'],['100%','#bdd4d9']])grad.append(mk('stop',{'offset':offset,'stop-color':color}));const arrow=mk('marker',{id:'radiationHead',markerWidth:'7',markerHeight:'7',refX:'6',refY:'3.5',orient:'auto',markerUnits:'strokeWidth'});arrow.append(mk('path',{d:'M0 0 L7 3.5 L0 7 L1.6 3.5Z',fill:'#0d6f79'}));const bodyGrad=mk('linearGradient',{id:'bodyTone',gradientUnits:'userSpaceOnUse',x1:'38',x2:'262',y1:'80',y2:'155'});for(const [offset,color] of [['0%','#b9ccce'],['24%','#d6e3e3'],['46%','#e8efec'],['67%','#d6e1e0'],['100%','#adbec1']])bodyGrad.append(mk('stop',{offset,'stop-color':color}));const shade=mk('linearGradient',{id:'formShade',x1:'0%',x2:'100%'});shade.append(mk('stop',{offset:'0%','stop-color':'#94acad','stop-opacity':'0.35'}),mk('stop',{offset:'50%','stop-color':'#ffffff','stop-opacity':'0.05'}),mk('stop',{offset:'100%','stop-color':'#8fa3a5','stop-opacity':'0.3'}));const footGrad=mk('radialGradient',{id:'footSkin',gradientUnits:'userSpaceOnUse',cx:'147',cy:'162',r:'172',fx:'120',fy:'140'});for(const [offset,color] of [['0%','#f4e5d7'],['60%','#e8d4c2'],['100%','#c9ad96']])footGrad.append(mk('stop',{offset,'stop-color':color}));defs.append(grad,bodyGrad,shade,footGrad,arrow);map.append(defs);
  if(state.zoom==='full')for(const [x,side] of [[48,state.view==='front'?'右侧':'左侧'],[252,state.view==='front'?'左侧':'右侧']]){const label=mk('text',{x,y:'34','text-anchor':'middle',class:'side-label'});label.textContent=side;map.append(label)}
  for(const r of visibleDiagramRegions()){
   const selected=state.records.has(r.id),active=state.active===r.id,enabled=inZoom(r),hasDetail=!r.detailZoom&&[...state.records.keys()].some(id=>lookup(id)?.parentIds?.includes(r.id));
@@ -398,7 +409,32 @@ function renderMap(){
  el('hoverLabel').textContent=state.active&&lookup(state.active).view===state.view&&inZoom(lookup(state.active))?lookup(state.active).name:'点击身体部位进行标记';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
 }
+function renderFootLandmarks(map,mk){
+ const region=visibleDiagramRegions()[0];if(!region)return;
+ const g=mk('g',{class:'foot-landmarks',transform:region.transform,'aria-hidden':'true','pointer-events':'none'});
+ const line=(d,cls='foot-line')=>g.append(mk('path',{d,class:cls}));
+ if(state.view==='front'){
+  // Subtle contours around the ankle bones, extensor tendons, toe creases and nail plates.
+  line('M111 70 Q122 83 115 100 M188 75 Q179 86 189 104 M138 48 C139 81 135 101 132 122 M163 47 Q159 90 168 123');
+  line('M138 126 C133 155 120 185 103 219 M145 132 Q144 174 130 224 M157 131 Q160 173 158 227 M169 135 Q180 175 185 220 M179 138 Q192 170 201 219','foot-tendon');
+  line('M91 274 Q99 271 109 275 M124 280 Q132 277 140 281 M151 276 Q160 273 167 276 M176 268 Q183 265 190 268 M199 258 Q205 255 214 258');
+  for(const d of [
+   'M86 287 Q99 282 110 287 L109 299 Q99 307 88 300Z',
+   'M122 294 Q132 290 140 294 L140 304 Q132 310 124 305Z',
+   'M150 287 Q159 284 166 287 L164 295 Q157 300 151 296Z',
+   'M174 278 Q181 275 188 278 L187 284 Q181 288 176 285Z',
+   'M198 265 Q205 262 214 265 L211 270 Q204 274 199 270Z'
+  ])line(d,'foot-nail');
+ }else{
+  line('M143 49 Q146 103 142 144 Q141 167 135 180 M157 49 Q154 103 158 144 Q159 167 165 180','foot-tendon');
+  line('M109 126 Q123 134 124 158 M191 126 Q177 134 176 158');
+  line('M107 215 Q114 203 128 201 M193 215 Q186 203 172 201 M109 270 Q150 295 191 270');
+  line('M116 282 Q150 303 184 282','foot-tendon');
+ }
+ map.append(g);
+}
 function renderDetailLabels(map,mk){
+ if(state.zoom.endsWith('Foot'))renderFootLandmarks(map,mk);
  const title=mk('text',{x:150,y:15,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});const joint=jointKinds.find(j=>state.zoom.endsWith(j));const viewName=state.zoom==='headDetail'?(state.view==='front'?'头面部 · 正面':'头部 · 背面'):state.zoom==='torsoDetail'?(state.view==='front'?'胸腹细分 · 正面':'脊背细分 · 背面'):joint?(state.zoom.startsWith('left')?'左':'右')+({Shoulder:'肩',Elbow:'肘',Hip:'髋',Knee:'膝'}[joint])+'关节周围 · '+(state.view==='front'?'正面':'背面'):state.zoom.endsWith('Hand')?(state.zoom.startsWith('left')?'左手':'右手')+(state.view==='front'?' · 手掌侧':' · 手背侧'):(state.zoom.startsWith('left')?'左足':'右足')+(state.view==='front'?' · 足背侧':' · 足跟侧');title.textContent=viewName;map.append(title);if(state.zoom==='headDetail'||state.zoom==='torsoDetail'){for(const [x,label] of [[31,state.view==='front'?'右侧':'左侧'],[269,state.view==='front'?'左侧':'右侧']]){const sideLabel=mk('text',{x,y:39,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});sideLabel.textContent=label;map.append(sideLabel)}}
  for(const r of visibleDiagramRegions()){if(!r.label)continue;const [x,y]=r.label;const label=mk('text',{x:r.transform?300-x:x,y,'text-anchor':'middle',class:'detail-label','aria-hidden':'true'});let name=r.short||r.name.replace(/^[左右]/,'').split(' / ')[0];if(name==='拇指根部')name='拇指根';const shortLabels={大脚趾:'1趾',第二脚趾:'2趾',第三脚趾:'3趾',第四脚趾:'4趾',小脚趾:'5趾',后踝内侧:'内踝',后踝外侧:'外踝',跟腱区域:'跟腱',太阳穴:'颞部'};name=shortLabels[name]||name;if(name.length>5)name=name.slice(0,5);label.textContent=name;map.append(label)}
  if(state.zoom==='headDetail'&&state.view==='front'){map.append(mk('path',{d:'M104 131q10 -5 20 0 M176 131q10 -5 20 0 M149 138l-5 36 10 3 M134 219q16 4 32 0',class:'detail-stroke','aria-hidden':'true'}))}
