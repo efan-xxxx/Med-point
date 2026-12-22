@@ -104,6 +104,23 @@
 .mark-area{fill:#ae4b3b;fill-opacity:.34;stroke-dasharray:3 2}
 .mark-preview{opacity:.75;stroke:#7c4239}
 .mark-assessment-note{font-size:12px;background:#f2f8f7;border-radius:8px;color:#335653;padding:7px 10px;margin:-6px 0 12px}
+
+/* Optional assessment modules: lightweight, independently collapsible and mobile-friendly. */
+.optional-panel{margin:0 0 16px;border:1px solid #dce6e7;background:#f9fbfb;border-radius:12px;overflow:hidden}
+.optional-panel>summary{font-weight:650;color:#315561;padding:10px 12px}
+.optional-panel[open]>summary{border-bottom:1px solid #e1eaea;margin-bottom:12px}
+.optional-panel .field{margin:0 0 12px}
+.optional-panel .optional-field label{font-size:12px;font-weight:650;line-height:1.4}
+.optional-panel input[type=date],.optional-panel input[type=time],.optional-panel input[type=number]{width:100%;min-width:0;display:block;border:1px solid var(--line);border-radius:9px;background:white;padding:9px 10px;color:var(--ink);font-size:13px}
+.optional-hint{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+.extra-score-grid{gap:9px}
+.extra-score-grid .field{margin-bottom:5px}
+#scoreConsistency{background:#fff6e9;color:#805a35;border-radius:7px;padding:7px 9px;margin-top:7px}
+.timeline-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;font-size:13px}
+.timeline-event{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;margin:0 0 9px}
+.timeline-event textarea{min-height:58px}
+.small-event{padding:6px 9px;font-size:12px}
+@media(max-width:390px){.extra-score-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -340,11 +357,70 @@ const types=['钝痛 / 隐痛','刺痛 / 锐痛','胀痛','烧灼痛','跳痛 / 
 const factors=['按压加重','活动后加重','休息后缓解','与进食相关','与呼吸相关','体位改变相关','未观察到明确因素','不确定'];
 const associated=['发热','恶心 / 呕吐','头晕','乏力','局部肿胀','未观察到伴随症状','不确定'];
 const fieldOptions={role:['主要疼痛部位','同时存在的其他疼痛','自述由其他部位放射至此','不确定'],episode:['数秒','数分钟','数十分钟','数小时','全天 / 持续','不确定'],impact:['不影响日常活动','轻微影响','影响活动或睡眠','严重影响生活','不确定'],onset:['突发（数小时内）','近期（数天）','持续（数周及以上）','其他 / 不确定'],frequency:['阵发性','持续性','间歇性','不确定'],change:['逐渐加重','逐渐减轻','基本不变','反复波动','不确定']};
+// Optional contextual details are self-reported observations, not diagnostic rules.
+const extraScoreFields=[
+ ['worst24','过去24小时最重疼痛'],['average24','过去24小时平均疼痛'],
+ ['rest','静息时疼痛'],['activity','活动时疼痛']
+];
+const contextGroups={
+ head:{label:'头面部',questions:[
+  ['sensitivity','与光线或声音的关系',['光线刺激时加重','声音刺激时加重','未观察到关系','不确定']],
+  ['headSymptoms','头面部伴随感受',['视物模糊 / 视觉变化','眼部不适','耳鸣 / 听觉变化','面部感觉异常','未观察到上述情况','不确定']]
+ ]},
+ neckBack:{label:'颈背部',questions:[
+  ['posture','体位与动作相关性',['低头 / 转头加重','久坐或久站加重','弯腰或转身加重','改变体位后缓解','未观察到上述情况','不确定']],
+  ['backSymptoms','邻近部位感受',['颈背僵硬','向上肢延伸','向下肢延伸','肢体麻木 / 无力感','未观察到上述情况','不确定']]
+ ]},
+ chest:{label:'胸部',questions:[
+  ['chestTrigger','疼痛发生时的情况',['活动时出现或加重','静息时出现','深呼吸 / 咳嗽时加重','体位改变时加重','未观察到上述情况','不确定']],
+  ['chestSymptoms','胸部伴随感受',['胸闷 / 压迫感','呼吸不畅','心悸感','咳嗽','出汗','未观察到上述情况','不确定']]
+ ]},
+ abdomen:{label:'腹部及腰腹侧部',questions:[
+  ['meal','与进食、排便或排尿的关系',['进食前后相关','排便前后相关','排尿时相关','未观察到上述关系','不确定']],
+  ['abdominalSymptoms','腹部伴随感受',['腹胀','食欲变化','恶心 / 呕吐','排便习惯变化','排尿不适','未观察到上述情况','不确定']]
+ ]},
+ pelvis:{label:'骨盆 / 腹股沟',questions:[
+  ['pelvicTrigger','与体位或活动的关系',['久坐时加重','行走或负重时加重','改变体位时加重','排尿 / 排便时相关','未观察到上述情况','不确定']],
+  ['pelvicSymptoms','局部伴随感受',['局部胀感','局部肿胀','麻木或感觉异常','未观察到上述情况','不确定']]
+ ]},
+ joint:{label:'关节',questions:[
+  ['jointMovement','与关节活动的关系',['主动活动时加重','被动活动时加重','静止时疼痛','负重时加重','未观察到上述情况','不确定']],
+  ['jointSymptoms','关节伴随表现',['局部肿胀','发热感 / 皮肤发红','僵硬','活动范围受限','弹响 / 卡顿感','未观察到上述情况','不确定']]
+ ]},
+ hand:{label:'手及腕部',questions:[
+  ['handActivity','与手部动作的关系',['握持物品时加重','屈伸手指时加重','重复动作后加重','手腕活动时加重','未观察到上述情况','不确定']],
+  ['handSymptoms','手部伴随感受',['手指麻木 / 刺麻','握力减弱感','局部肿胀','手指活动受限','未观察到上述情况','不确定']]
+ ]},
+ foot:{label:'足部及踝部',questions:[
+  ['footLoad','与负重或行走的关系',['站立时加重','行走时加重','刚开始走路时明显','鞋袜压迫时加重','休息时仍疼痛','未观察到上述情况','不确定']],
+  ['footSymptoms','足部伴随感受',['足趾麻木 / 刺麻','局部肿胀','皮肤颜色变化','局部发热感','未观察到上述情况','不确定']]
+ ]},
+ limb:{label:'四肢',questions:[
+  ['limbActivity','与肢体活动的关系',['活动时加重','静息时疼痛','负重时加重','肌肉拉伸时加重','未观察到上述情况','不确定']],
+  ['limbSymptoms','肢体伴随感受',['局部肿胀','麻木 / 刺麻','无力感','局部发热感','未观察到上述情况','不确定']]
+ ]}
+};
+function contextFor(r){
+ const id=r.id.replace(/^(front|back|leftSide|rightSide)-/,''),z=r.detailZoom||'';
+ if(z==='headDetail'||/(^|-)(head|forehead|face|jaw)$/.test(id))return contextGroups.head;
+ if(z.endsWith('Hand')||/-hand$/.test(id))return contextGroups.hand;
+ if(z.endsWith('Foot')||/-foot$/.test(id))return contextGroups.foot;
+ if(/(Shoulder|Elbow|Hip|Knee)$/.test(z)||/-(shoulder|elbow|hip|knee)$/.test(id))return contextGroups.joint;
+ if(/chest|clavicle|sternum/.test(id))return contextGroups.chest;
+ if(/abdomen|hypochondriac|epigastric|umbilical|hypogastric|iliac$|flank/.test(id)&&!id.includes('sacroiliac'))return contextGroups.abdomen;
+ if(/pelvis|buttock/.test(id))return contextGroups.pelvis;
+ if(/neck|back|cervical|thoracic|lumbar|sacrum|sacroiliac|coccyx/.test(id))return contextGroups.neckBack;
+ return contextGroups.limb;
+}
+const contextExclusive=v=>v==='不确定'||v.startsWith('未观察到');
+const timelineInitial=()=>({date:'',time:'',pattern:'',history:'',episodes:'',day:[],events:[]});
+const formatScore=n=>n+'/10（'+nrsBand(n).label+'）';
+
 const RADIATION_ROLE='自述由其他部位放射至此';
 const state={view:'front',zoom:'full',batch:false,active:null,records:new Map(),markMode:'region'};
 const isSideView=v=>v==='leftSide'||v==='rightSide';const viewName=v=>({front:'正面',back:'背面',leftSide:'左侧面',rightSide:'右侧面'}[v]);
 const lookup=id=>regions.find(r=>r.id===id);
-const initial=()=>({score:null,role:'',radiationSource:null,types:[],onset:'',onsetDetail:'',frequency:'',episode:'',change:'',impact:'',factors:[],associated:[],notes:'',marks:[]});
+const initial=()=>({score:null,role:'',radiationSource:null,types:[],onset:'',onsetDetail:'',frequency:'',episode:'',change:'',impact:'',factors:[],associated:[],notes:'',marks:[],extraScores:{worst24:null,average24:null,rest:null,activity:null},context:{},timeline:timelineInitial()});
 const scoreColor=n=>n===null?'#65adae':nrsChartColors[n];
 const nrsBands=[
  {min:0,max:0,range:'0',label:'无痛',hint:'没有疼痛感'},
@@ -388,21 +464,28 @@ function removeRecord(id){
 }
 function setField(id,key,value){const record=state.records.get(id);if(!record)return;if(key==='radiationSource'&&value&&(!state.records.has(value)||value===id||record.role!==RADIATION_ROLE))return;record[key]=value;if(key==='role'&&value!==RADIATION_ROLE)record.radiationSource=null;}
 function toggleField(id,key,value){const record=state.records.get(id);if(!record)return;const values=record[key];const exclusive=['不确定','未观察到明确因素','未观察到伴随症状'];record[key]=values.includes(value)?values.filter(v=>v!==value):exclusive.includes(value)?[value]:[...values.filter(v=>!exclusive.includes(v)),value]}
-function basicProgress(r){return Number(r.score!==null)+Number(r.types.length>0)+Number(Boolean(r.onset||r.onsetDetail.trim()))+Number(Boolean(r.frequency))}
+function basicProgress(r){return Number(r.score!==null)+Number(r.types.length>0)+Number(Boolean(r.onset||r.onsetDetail.trim()||r.timeline.date))+Number(Boolean(r.frequency))}
 function recordSummary(id,r,i){
  const region=lookup(id),title='【部位 '+(i+1)+'】'+fullRegionName(region),values=[],missing=[];
  if(r.marks.length)values.push('疼痛范围标记（本人自述）：'+markSummary(r.marks)+'；图上示意，不代表实际物理尺寸');
  const add=(label,value)=>{if(value)values.push(label+'：'+value);else missing.push(label)};
  add('部位关系',r.role);
- values.push('疼痛强度（NRS）：'+(r.score===null?'未填写':r.score+'/10（'+nrsBand(r.score).label+'）'));
+ values.push('疼痛强度（NRS）：'+(r.score===null?'未填写':formatScore(r.score)));
+ for(const [key,label] of extraScoreFields)if(r.extraScores[key]!==null)values.push(label+'（NRS）：'+formatScore(r.extraScores[key]));
  add('疼痛性质',r.types.join('、'));
- add('起病时间',[r.onset,r.onsetDetail.trim()].filter(Boolean).join('；'));
+ add('起病时间',[r.onset,r.onsetDetail.trim(),r.timeline.date||r.timeline.time?(r.timeline.date||'日期未填写')+(r.timeline.time?' '+r.timeline.time:''):''].filter(Boolean).join('；'));
+ if(r.timeline.pattern)values.push('起病方式：'+r.timeline.pattern);
+ if(r.timeline.history)values.push('类似疼痛经历：'+r.timeline.history);
+ if(r.timeline.episodes!==''&&Number.isInteger(Number(r.timeline.episodes))&&Number(r.timeline.episodes)>=0)values.push('过去24小时发作次数（本人估计）：'+r.timeline.episodes+' 次');
+ if(r.timeline.day.length)values.push('较明显的时段：'+r.timeline.day.join('、'));
+ for(const e of r.timeline.events)if(e.time.trim()||e.description.trim())values.push('病情变化记录：'+(e.time.trim()||'时间未填写')+'；'+(e.description.trim()||'变化未填写'));
  add('频率',r.frequency);
  add('单次持续时间',r.episode);
  add('变化趋势',r.change);
  add('对日常生活的影响',r.impact);
  add('诱发 / 缓解因素',r.factors.join('、'));
  add('伴随症状',r.associated.join('、'));
+ const group=contextFor(region);for(const [key,label] of group.questions){const selections=r.context[key];if(selections?.length)values.push('部位补充 · '+label+'：'+selections.join('、'));}
  if(r.role===RADIATION_ROLE){const src=r.radiationSource&&state.records.has(r.radiationSource)?lookup(r.radiationSource):null;values.push('放射关系（本人自述）：'+(src?fullRegionName(src)+' → '+fullRegionName(region):'起点未指定；终点为'+fullRegionName(region)))}
  if(r.notes.trim())values.push('补充描述：'+r.notes.trim());
  return {title,values,missing};
@@ -599,6 +682,71 @@ function renderRadiationField(id){
 function field(label,content){const f=document.createElement('fieldset');f.className='field';const title=document.createElement('legend');title.textContent=label;f.append(title,content);return f}
 function choose(id,key,options){const wrap=document.createElement('div');wrap.className='choice-wrap';for(const v of options){const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=v;b.setAttribute('aria-pressed',String(state.records.get(id)[key].includes(v)));b.onclick=()=>{toggleField(id,key,v);[...wrap.children].forEach(btn=>btn.setAttribute('aria-pressed',String(state.records.get(id)[key].includes(btn.textContent))));renderSummary()};wrap.append(b)}return wrap}
 function selectField(id,key,label){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.className='block';l.htmlFor='field-'+key;l.textContent=label;const select=document.createElement('select');select.id=l.htmlFor;for(const v of ['',...fieldOptions[key]]){const opt=document.createElement('option');opt.value=v;opt.textContent=v||'未填写';select.append(opt)}select.value=state.records.get(id)[key];select.onchange=()=>{setField(id,key,select.value);if(key==='role'){renderRadiationField(id);renderMap();renderList()}renderSummary()};f.append(l,select);return f}
+function optionalPanel(id,label,open=false){
+ const panel=document.createElement('details');panel.id=id;panel.className='advanced optional-panel';panel.open=open;
+ const title=document.createElement('summary');title.textContent=label;panel.append(title);return panel
+}
+function optionalHint(text){const p=document.createElement('p');p.className='optional-hint';p.textContent=text;return p}
+function labeledControl(label,id,control){
+ const f=document.createElement('div');f.className='field optional-field';const l=document.createElement('label');l.className='block';l.htmlFor=id;l.textContent=label;control.id=id;f.append(l,control);return f
+}
+function optionalSelect(label,id,value,options,handler){
+ const s=document.createElement('select');for(const [v,title] of [['','未填写'],...options]){const opt=document.createElement('option');opt.value=v;opt.textContent=title;s.append(opt)}s.value=value;s.onchange=()=>handler(s.value);return labeledControl(label,id,s)
+}
+function appendExtraScores(area,id,r){
+ const panel=optionalPanel('extraScores','更多疼痛评分（选填）',extraScoreFields.some(([k])=>r.extraScores[k]!==null));
+ panel.append(optionalHint('所有项目沿用 0–10 NRS；0 为无痛，10 为最严重疼痛。人体图仅按当前评分着色，下面的评分不会覆盖当前评分。'));
+ const grid=document.createElement('div');grid.className='row2 extra-score-grid';const warning=optionalHint('过去24小时平均评分高于最重评分，请确认是否填写正确。仍可保留你的原始记录。');warning.id='scoreConsistency';warning.setAttribute('role','status');
+ const check=()=>warning.hidden=!(r.extraScores.average24!==null&&r.extraScores.worst24!==null&&r.extraScores.average24>r.extraScores.worst24);
+ for(const [key,label] of extraScoreFields){
+  const options=Array.from({length:11},(_,n)=>[String(n),formatScore(n)]);
+  grid.append(optionalSelect(label,'score-'+key,r.extraScores[key]===null?'':String(r.extraScores[key]),options,v=>{r.extraScores[key]=v===''?null:Number(v);check();renderSummary()}));
+ }
+ panel.append(grid,warning);check();area.append(panel)
+}
+function appendContext(area,id,r,region){
+ const group=contextFor(region);const panel=optionalPanel('contextPanel','部位补充 · '+group.label+'（选填）',Object.values(r.context).some(v=>v.length));
+ panel.dataset.category=group.label;panel.append(optionalHint('仅记录你实际观察到的感受，不需要自行判断原因。可多选；不确定或未观察到选项与同题的其他选项互斥。'));
+ for(const [key,label,options] of group.questions){
+  const wrap=document.createElement('div');wrap.className='choice-wrap';wrap.dataset.contextQuestion=key;
+  const update=()=>{for(const b of wrap.children)b.setAttribute('aria-pressed',String((r.context[key]||[]).includes(b.textContent)))};
+  for(const v of options){const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=v;b.onclick=()=>{const current=r.context[key]||[];r.context[key]=current.includes(v)?current.filter(v2=>v2!==v):contextExclusive(v)?[v]:[...current.filter(v2=>!contextExclusive(v2)),v];update();renderSummary()};wrap.append(b)}
+  update();panel.append(field(label+' · 可多选',wrap));
+ }
+ area.append(panel);
+}
+function appendTimeline(area,id,r){
+ const t=r.timeline;
+ const panel=optionalPanel('timelinePanel','详细疼痛时间线（选填）',Boolean(t.date||t.time||t.pattern||t.history||t.episodes!==''||t.day.length||t.events.length));
+ panel.append(optionalHint('仅填写记得的信息；具体时间不清楚时，可以在补充病情中填写大概时间。时间以你记录时使用的本地时间为准。'));
+ const input=(key,label,type)=>{
+  const control=document.createElement('input');control.type=type;control.value=t[key];if(type==='number'){control.min='0';control.step='1';control.placeholder='选填，例如 3'}
+  control.addEventListener('input',()=>{if(type==='number'&&control.value!==''&&(!Number.isInteger(Number(control.value))||Number(control.value)<0)){control.setCustomValidity('请输入非负整数或留空');control.setAttribute('aria-invalid','true');t[key]='';renderSummary();return}control.setCustomValidity('');control.removeAttribute('aria-invalid');t[key]=control.value;renderSummary()});
+  return labeledControl(label,'timeline-'+key,control)
+ };
+ const row=document.createElement('div');row.className='row2';row.append(input('date','首次出现日期','date'),input('time','首次出现时间','time'));panel.append(row);
+ const onsetRow=document.createElement('div');onsetRow.className='row2';
+ const makeSelect=(key,label,options)=>optionalSelect(label,'timeline-'+key,t[key],options.map(x=>[x,x]),v=>{t[key]=v;renderSummary()});
+ onsetRow.append(makeSelect('pattern','起病方式',['突然出现','逐渐出现','不确定']),makeSelect('history','类似疼痛经历',['第一次出现','曾出现过类似疼痛','不确定']));
+ panel.append(onsetRow,input('episodes','过去24小时发作次数（估计，持续性疼痛可留空）','number'));
+ const timeChoices=document.createElement('div');timeChoices.className='choice-wrap';
+ const times=['早晨','上午','下午','傍晚','夜间','无明显规律','不确定'];const exclusive=v=>v==='无明显规律'||v==='不确定';
+ const update=()=>[...timeChoices.children].forEach(b=>b.setAttribute('aria-pressed',String(t.day.includes(b.textContent))));
+ for(const v of times){const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=v;b.onclick=()=>{t.day=t.day.includes(v)?t.day.filter(i=>i!==v):exclusive(v)?[v]:[...t.day.filter(i=>!exclusive(i)),v];update();renderSummary()};timeChoices.append(b)}
+ update();panel.append(field('疼痛较明显的时段 · 可多选',timeChoices));
+ const eventTitle=document.createElement('div');eventTitle.className='timeline-head';const title=document.createElement('strong');title.textContent='关键变化记录';const add=document.createElement('button');add.type='button';add.className='secondary small-event';add.id='addTimelineEvent';add.textContent='+ 添加变化';eventTitle.append(title,add);
+ const events=document.createElement('div');events.id='timelineEvents';panel.append(eventTitle,optionalHint('按发生顺序补充重要变化，如加重、减轻或新出现的感受。'),events);
+ const renderEvents=()=>{
+  events.replaceChildren();for(const [i,event] of t.events.entries()){
+   const card=document.createElement('div');card.className='timeline-event';
+   const head=document.createElement('div');head.className='timeline-head';const label=document.createElement('strong');label.textContent='变化 '+(i+1);const remove=document.createElement('button');remove.type='button';remove.className='textbtn';remove.textContent='移除';remove.setAttribute('aria-label','移除变化 '+(i+1));remove.onclick=()=>{t.events.splice(i,1);renderEvents();renderSummary()};head.append(label,remove);card.append(head);
+   const time=document.createElement('input');time.type='text';time.value=event.time;time.placeholder='例如：昨晚 8 点、2 天前';time.addEventListener('input',()=>{event.time=time.value;renderSummary()});
+   const desc=document.createElement('textarea');desc.value=event.description;desc.placeholder='例如：疼痛突然加重，约半小时后减轻';desc.addEventListener('input',()=>{event.description=desc.value;renderSummary()});
+   card.append(labeledControl('发生时间','event-time-'+i,time),labeledControl('变化描述','event-description-'+i,desc));events.append(card)
+  }
+ };
+ add.onclick=()=>{t.events.push({time:'',description:''});renderEvents();el('event-time-'+(t.events.length-1))?.focus()};renderEvents();area.append(panel)
+}
 function renderAssessment(){
  const area=el('assessment');area.replaceChildren();el('removeCurrent').hidden=!state.active;
  if(!state.active){area.innerHTML='<div class="assessment-empty"><div><div class="empty-icon"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><strong>请选择疼痛部位</strong><p>点击人体图中的位置，即可填写该部位的疼痛情况。</p></div></div>';return}
@@ -618,8 +766,8 @@ function renderAssessment(){
  const selectScore=n=>{setField(id,'score',r.score===n?null:n);updateScale();renderMap();renderList();renderSummary()};
  for(const [n,label,mouth,brows] of nrsFaces){const face=document.createElement('button');face.type='button';face.className='nrs-face';face.dataset.score=n;face.setAttribute('aria-label','表情参考 '+n+' 分：'+label);face.append(createNrsFace(n,mouth,brows));const caption=document.createElement('span');caption.textContent=label;face.append(caption);face.onclick=()=>selectScore(n);faces.append(face)}
  for(let i=0;i<=10;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.style.setProperty('--score-color',nrsChartColors[i]);b.setAttribute('aria-label','NRS '+i+' 分');b.setAttribute('aria-describedby','nrs-description-'+i);b.onclick=()=>selectScore(i);scoreRow.append(b);const d=document.createElement('div');d.className='nrs-description';d.id='nrs-description-'+i;const num=document.createElement('strong');num.textContent=i+' ·';const text=document.createElement('span');text.textContent=nrsDescriptions[i];d.append(num,text);descriptions.append(d)}
- const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span>0 · 完全无痛</span><span>10 · 最严重的疼痛</span>';const note=document.createElement('p');note.className='nrs-note';note.textContent='表情和活动影响描述仅辅助理解，不是独立的表情评估量表，也不用于判断疾病或急诊风险。睡眠、活动影响请另行记录；再次点击已选数字可取消。';visual.append(reference,faces,ruler,scoreRow,labels,descriptions,status);scale.append(intro,visual,note);updateScale();area.append(field('疼痛强度 · NRS 数字评分量表',scale),field('疼痛性质 · 可多选',choose(id,'types',types)));
- const row=document.createElement('div');row.className='row2';row.append(selectField(id,'onset','起病时间'),selectField(id,'frequency','疼痛频率'));const details=document.createElement('input');details.type='text';details.id='onsetDetail';details.placeholder='例如：昨天傍晚、约 3 天前（选填）';details.value=r.onsetDetail;details.setAttribute('aria-label','具体起病时间');details.addEventListener('input',()=>{setField(id,'onsetDetail',details.value);renderSummary()});const row2=document.createElement('div');row2.className='row2';row2.append(selectField(id,'episode','单次持续时间'),selectField(id,'change','疼痛变化趋势'));area.append(row,field('诱发或缓解因素 · 可多选',choose(id,'factors',factors)),field('伴随症状 · 可多选',choose(id,'associated',associated)));const extra=document.createElement('details');extra.id='advanced';extra.className='advanced';extra.open=Boolean(r.role||r.onsetDetail||r.episode||r.change||r.impact);const extraTitle=document.createElement('summary');extraTitle.textContent='补充病情（选填）';const radiation=document.createElement('div');radiation.id='radiationField';radiation.className='radiation-field';extra.append(extraTitle,selectField(id,'role','部位关系'),radiation,field('具体起病时间',details),row2,selectField(id,'impact','日常生活影响'));area.append(extra);renderRadiationField(id);
+ const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span>0 · 完全无痛</span><span>10 · 最严重的疼痛</span>';const note=document.createElement('p');note.className='nrs-note';note.textContent='表情和活动影响描述仅辅助理解，不是独立的表情评估量表，也不用于判断疾病或急诊风险。睡眠、活动影响请另行记录；再次点击已选数字可取消。';visual.append(reference,faces,ruler,scoreRow,labels,descriptions,status);scale.append(intro,visual,note);updateScale();area.append(field('疼痛强度 · NRS 数字评分量表',scale));appendExtraScores(area,id,r);area.append(field('疼痛性质 · 可多选',choose(id,'types',types)));
+ const row=document.createElement('div');row.className='row2';row.append(selectField(id,'onset','起病时间'),selectField(id,'frequency','疼痛频率'));const details=document.createElement('input');details.type='text';details.id='onsetDetail';details.placeholder='例如：昨天傍晚、约 3 天前（选填）';details.value=r.onsetDetail;details.setAttribute('aria-label','具体起病时间');details.addEventListener('input',()=>{setField(id,'onsetDetail',details.value);renderSummary()});const row2=document.createElement('div');row2.className='row2';row2.append(selectField(id,'episode','单次持续时间'),selectField(id,'change','疼痛变化趋势'));area.append(row,field('诱发或缓解因素 · 可多选',choose(id,'factors',factors)),field('伴随症状 · 可多选',choose(id,'associated',associated)));area.append(optionalHint('上方为通用清单；未观察到伴随症状指通用清单中的项目。可在下方补充部位特有的感受。'));appendContext(area,id,r,region);appendTimeline(area,id,r);const extra=document.createElement('details');extra.id='advanced';extra.className='advanced';extra.open=Boolean(r.role||r.onsetDetail||r.episode||r.change||r.impact);const extraTitle=document.createElement('summary');extraTitle.textContent='补充病情（选填）';const radiation=document.createElement('div');radiation.id='radiationField';radiation.className='radiation-field';extra.append(extraTitle,selectField(id,'role','部位关系'),radiation,field('具体起病时间',details),row2,selectField(id,'impact','日常生活影响'));area.append(extra);renderRadiationField(id);
  const notes=document.createElement('textarea');notes.id='notes';notes.placeholder='例如：从哪里向哪里延伸、具体诱发动作、其他伴随症状（选填）';notes.value=r.notes;notes.setAttribute('aria-label','补充描述');notes.addEventListener('input',()=>{setField(id,'notes',notes.value);renderSummary()});area.append(field('补充描述',notes));
 }
 function renderSummary(){const box=el('summary'),has=state.records.size>0;box.replaceChildren();if(!has)box.textContent='选择部位后，症状记录将在此显示。';else for(const [i,[id,r]] of [...state.records].entries()){const s=recordSummary(id,r,i),card=document.createElement('article');card.className='summary-entry';const title=document.createElement('h3');title.textContent=s.title;const facts=document.createElement('div');for(const v of s.values){const line=document.createElement('div');line.className='summary-line'+(v.startsWith('放射关系')?' summary-relation':'');line.textContent=v;facts.append(line)}card.append(title,facts);if(s.missing.length){const missing=document.createElement('p');missing.className='summary-missing';missing.textContent='未填写项目：'+s.missing.join('、');card.append(missing)}box.append(card)}box.classList.toggle('empty',!has);el('reportDisclaimer').hidden=!has;el('copy').disabled=!has;updateProgress()}
