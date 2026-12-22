@@ -4,7 +4,7 @@
 
 Med Point is an interactive, two-dimensional body-map tool for pain localization, symptom assessment, and structured symptom summaries. It helps users organize self-reported pain into clear, factual records for communication with clinicians or AI assistants. It does not diagnose medical conditions or provide treatment or medication recommendations.
 
-Current version: **V1.0**. The application interface is currently in Simplified Chinese.
+Current version: **V1.1**. The application interface is currently in Simplified Chinese.
 
 ## Features
 
@@ -18,6 +18,9 @@ Current version: **V1.0**. The application interface is currently in Simplified 
 - **Refined foot illustrations:** More natural dorsal and posterior foot contours, individual toe and nail shapes, ankle and heel landmarks, plus subtle warm skin-tone shading. Both sides remain correctly mirrored with all existing interactive regions preserved.
 - **Refined full-body illustration:** Consistent warm skin tones across anterior, posterior and lateral illustrations, with refined face, hand, torso, joint and limb surface landmarks, preserving the original interactive regions and close-ups.
 - **Independent pain assessments:** Record a Numerical Rating Scale (NRS) score from 0 to 10, pain quality, onset, frequency, aggravating or relieving factors, associated symptoms, and free-text details for each selected area.
+- **Optional multidimensional NRS:** independently record worst and average pain over the past 24 hours, pain at rest and during activity. A blank rating is distinct from zero; the body map uses only the current rating. If the average exceeds the worst rating, a non-blocking prompt asks the user to review the entries.
+- **Optional region-specific observations:** nine groups covering the head/face, neck/back, chest, abdomen/flank, pelvis, joints, hands/wrists, feet/ankles and limbs. Questions support multiple selections, explicit absence and uncertainty without inferring disease.
+- **Optional detailed timeline:** onset date and time, onset pattern, previous similar experiences, estimated episode count over the past 24 hours, time-of-day pattern, and editable free-text entries for significant changes in symptoms. Each region retains its own entries and only completed optional observations are added to the summary.
 - **Optional symptom details:** Specify the primary or other painful areas, self-reported radiation, more precise onset time, episode duration, changes over time, and impact on daily life.
 - **Self-reported radiation links:** Explicitly connect a reported source and destination. A dashed line in the same view represents the user's reported connection, not an actual anatomical transmission pathway. Connections across views are displayed as text.
 - **Batch selection and quick assessment:** Select multiple regions before filling in their assessments. Navigate among selected records with a selector, previous/next controls, and a shortcut to the next incomplete record.
@@ -54,7 +57,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## Development & Testing
 
-The `test.cjs` script uses Playwright for automated browser regression testing. It covers 93 overview regions and 203 close-up targets, four views, free marks and undo, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, foot contours and mirrored orientation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
+The `test.cjs` script uses Playwright for automated browser regression testing. It covers 93 overview regions and 203 close-up targets, four views, free marks and undo, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, foot contours and mirrored orientation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, multidimensional NRS with unset and zero values, consistency prompts, nine contextual groups, independent timelines, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
 
 With Node.js installed, run the following in the project directory:
 
@@ -85,6 +88,7 @@ Optional environment variables:
 | V0.8 | Pictorial NRS with six faces, a continuous color ruler, 11 score descriptions and responsive layout |
 | V0.9 | More natural dorsal foot and heel illustrations; all 268 hierarchical targets retained |
 | V1.0 | Four views, 296 hierarchical targets, free point/line/area marking and consistent anatomical styling |
+| V1.1 | Multidimensional NRS, nine region-specific observation groups, editable timelines and synchronized summaries |
 
 ## Scale References
 
