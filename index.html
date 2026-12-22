@@ -78,6 +78,32 @@
 .foot-line{stroke:#9f8272;stroke-width:.85;opacity:.55;fill:none;stroke-linecap:round}
 .foot-tendon{stroke:#af9482;stroke-width:.9;opacity:.37;fill:none;stroke-linecap:round}
 .foot-nail{fill:#fff3ed;fill-opacity:.65;stroke:#a98d7e;stroke-width:.75;stroke-linejoin:round}
+
+/* Consistent warm anatomical illustrations with fine, unobtrusive surface detail. */
+#viewSwitch{grid-template-columns:repeat(4,minmax(0,1fr))}
+#viewSwitch button{padding:8px 2px;font-size:13px}
+.map-frame:not(.detail-view) .anatomy:not(.selected):not(.has-detail),.detail-view .anatomy:not(.selected):not(.has-detail){fill:url(#bodyTone);stroke:#ab9687;stroke-width:.9}
+.map-frame.detail-view.foot-map .anatomy:not(.selected){fill:url(#footSkin)}
+.map-frame .anatomy:not(.selected):not(.has-detail):hover,.map-frame .anatomy:not(.selected):not(.has-detail):focus-visible{fill:#b9dedc;stroke:#147b83;stroke-width:1.8}
+.detail-view .detail-label{pointer-events:none;fill:#3d4747;stroke:#f9f0e7;stroke-width:2.2;paint-order:stroke fill}
+.body-detail,.landmark,.detail-stroke,.surface-landmark{stroke:#a08b7d;opacity:.65}
+.surface-landmark{fill:none;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linecap:round}
+.mark-tools{margin:12px 0 3px;padding:10px;background:#f3f8f8;border:1px solid #dfe9e9;border-radius:12px}
+.mark-tools-title{font-size:12px;font-weight:650;margin:0 0 6px}
+#markModes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#markModes button{border:1px solid #d1e0e2;background:white;color:var(--ink);border-radius:8px;padding:7px 1px;font-size:12px}
+#markModes button[aria-pressed=true]{background:#e0f0ee;color:var(--teal-dark);border-color:#75aaa7;font-weight:700}
+#markHelp{font-size:11px;margin-top:7px}
+#undoMark{color:var(--teal-dark);font-weight:650}
+.drawing-mode{touch-action:none;cursor:crosshair}
+.drawing-mode .anatomy{cursor:crosshair}
+.pain-mark,.mark-core{pointer-events:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pain-mark{stroke:#85382e;stroke-width:2.4;fill:none}
+.mark-point{fill:#fff9f3;stroke-width:2}
+.mark-core{fill:#85382e}
+.mark-area{fill:#ae4b3b;fill-opacity:.34;stroke-dasharray:3 2}
+.mark-preview{opacity:.75;stroke:#7c4239}
+.mark-assessment-note{font-size:12px;background:#f2f8f7;border-radius:8px;color:#335653;padding:7px 10px;margin:-6px 0 12px}
 </style>
 </head>
 <body>
@@ -85,7 +111,7 @@
 <main class="shell"><div class="notice"><span class="notice-icon" aria-hidden="true">⚠️</span><span id="noticeText">本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</span></div>
 <section class="intro"><h1>哪里不舒服？</h1><p>在人体图上选择疼痛区域，分别记录感受，让症状更容易被理解。</p></section>
 <div class="layout">
-<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option><option value="torsoDetail">胸腹 / 脊背细分</option></optgroup><optgroup label="关节周围细分"><option value="leftShoulder">左肩细分</option><option value="rightShoulder">右肩细分</option><option value="leftElbow">左肘细分</option><option value="rightElbow">右肘细分</option><option value="leftHip">左髋细分</option><option value="rightHip">右髋细分</option><option value="leftKnee">左膝细分</option><option value="rightKnee">右膝细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#a7d8c3;border:1px solid #a2bcc1"></i>0 无痛</span><span><i class="dot" style="--dot:#88c69d"></i>1–3 轻度</span><span><i class="dot" style="--dot:#e1ae69"></i>4–6 中度</span><span><i class="dot" style="--dot:#d47770"></i>7–9 重度</span><span><i class="dot" style="--dot:#c65e61"></i>10 最剧烈</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
+<section class="card map-card" aria-labelledby="mapHeading"><div class="card-head"><h2 id="mapHeading">疼痛定位</h2><span class="tag-count" id="count">已选 0 个部位</span></div><div class="segmented" id="viewSwitch"><button data-view="front" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面</button><button data-view="leftSide" aria-pressed="false">左侧面</button><button data-view="rightSide" aria-pressed="false">右侧面</button></div><div class="zoom-bar"><label for="zoomPicker">放大区域</label><select id="zoomPicker" aria-label="放大区域"><option value="full">全身</option><option value="head">头颈部</option><option value="trunk">躯干</option><option value="leftArm">左上肢</option><option value="rightArm">右上肢</option><option value="legs">下肢</option><optgroup label="精细定位"><option value="headDetail">头面部细分</option><option value="leftHand">左手细分</option><option value="rightHand">右手细分</option><option value="leftFoot">左足细分</option><option value="rightFoot">右足细分</option><option value="torsoDetail">胸腹 / 脊背细分</option></optgroup><optgroup label="关节周围细分"><option value="leftShoulder">左肩细分</option><option value="rightShoulder">右肩细分</option><option value="leftElbow">左肘细分</option><option value="rightElbow">右肘细分</option><option value="leftHip">左髋细分</option><option value="rightHip">右髋细分</option><option value="leftKnee">左膝细分</option><option value="rightKnee">右膝细分</option></optgroup></select><button id="resetZoom" aria-label="恢复全身视图" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>全身</button></div><div class="map-workflow"><label class="batch-mode"><input id="batchMode" type="checkbox"><span>连续定位</span></label><button id="startAssessment" class="primary compact" disabled>评估已选部位 →</button></div><p id="detailHint" class="detail-hint" hidden></p><div id="detailShortcuts" class="detail-shortcuts" hidden></div><div id="batchHint" class="batch-hint" hidden>连续定位已开启：选择多个部位后，再集中填写评估。</div><div class="mark-tools" aria-label="疼痛标记方式"><div class="mark-tools-title">定位方式</div><div id="markModes" role="group" aria-label="定位方式"><button type="button" data-mark="region" aria-pressed="true">区域</button><button type="button" data-mark="point" aria-pressed="false">● 点状</button><button type="button" data-mark="line" aria-pressed="false">╱ 线状</button><button type="button" data-mark="area" aria-pressed="false">▧ 范围</button></div><p id="markHelp" class="muted">点击人体区域，记录整个部位。</p><button id="undoMark" class="textbtn" type="button" hidden>撤销此部位最后一个标记</button></div><div class="map-frame"><svg id="bodyMap" class="body-svg" viewBox="0 0 300 520" role="group" aria-label="人体疼痛选择图"></svg><div class="hover-label" id="hoverLabel" aria-live="polite">点击身体部位进行标记</div></div><div class="legend"><span><i class="dot" style="--dot:#65adae"></i>已选 / 未评分</span><span><i class="dot" style="--dot:#a7d8c3;border:1px solid #a2bcc1"></i>0 无痛</span><span><i class="dot" style="--dot:#88c69d"></i>1–3 轻度</span><span><i class="dot" style="--dot:#e1ae69"></i>4–6 中度</span><span><i class="dot" style="--dot:#d47770"></i>7–9 重度</span><span><i class="dot" style="--dot:#c65e61"></i>10 最剧烈</span></div><p class="hintline" id="mapHint">左右侧以你自身为准；可跨视图选择多个部位。</p><p id="childHint" class="hintline" hidden>虚线轮廓表示该大区域内已有细分部位记录。</p><label class="visually-hidden" for="regionPicker">通过部位列表选择</label><select id="regionPicker" class="region-picker" aria-label="通过部位列表选择"></select><div id="selectedProgress" class="selected-progress" hidden></div><div id="regionList" class="region-list"></div><div id="radiationList" class="radiation-list" hidden></div><button id="radiationShortcut" class="relation-shortcut" hidden>记录放射痛关联 · 当前部位为终点</button></section>
 <div class="stack"><section class="card" aria-labelledby="assessmentHeading"><div class="card-head"><h2 id="assessmentHeading">疼痛评估</h2><button id="removeCurrent" class="textbtn" hidden>移除此部位 ×</button></div><div id="recordNavigation" class="record-navigation" hidden><label for="recordPicker" class="visually-hidden">选择已记录部位</label><button id="prevRecord" aria-label="上一个部位" title="上一个部位">‹</button><select id="recordPicker" aria-label="选择已记录部位"></select><button id="nextRecord" aria-label="下一个部位" title="下一个部位">›</button></div><div id="assessment"></div><div id="assessmentActions" class="assessment-actions" hidden><button id="backToMap" class="secondary">← 继续定位</button><button id="nextIncomplete" class="primary">查看摘要 →</button></div></section>
 <section class="card" aria-labelledby="summaryHeading"><div class="card-head"><h2 id="summaryHeading">症状摘要</h2><button class="primary" id="copy" disabled><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="7" y="6" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 14H4a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2" stroke="currentColor" stroke-width="1.5"/></svg>复制摘要</button></div><p class="summary-note">只展示已记录的信息；未填写的项目单独列出，不代表没有相关症状。</p><div class="summary empty" id="summary" role="region" aria-label="实时症状摘要">选择部位后，症状记录将在此显示。</div><p id="reportDisclaimer" class="report-disclaimer" hidden>⚠️ 本工具仅用于症状记录与沟通辅助，生成的总结不构成任何医疗诊断、治疗建议或急救指导。如遇剧烈疼痛、呼吸困难、胸痛放射至左臂等紧急情况，请立即前往医院急诊。</p></section></div></div>
 <footer class="footer"><span>刷新或关闭页面将清除当前记录。</span><button id="reset" class="textbtn" disabled>清空所有记录</button></footer></main><nav class="mobile-nav" aria-label="快速跳转"><button id="goMap"><strong>定位</strong><span id="mobileCount">0 个部位</span></button><button id="goAssessment"><strong>评估</strong><span>当前部位</span></button><button id="goSummary"><strong>摘要</strong><span>查看与复制</span></button></nav><div class="toast" id="toast" role="status" hidden></div>
@@ -151,6 +177,25 @@ for(const view of ['front','back']){
   add(view,'right-buttock','右臀部','M150 249 Q170 250 191 244 L195 260 Q185 275 166 282 L150 270Z');
  }
 }
+// Lateral body maps: near-side surface illustration, opposite limb not represented.
+const lateralParts=[
+ ['head','头部侧面','M159 22 C135 20 120 32 120 49 L124 61 L116 68 Q112 72 122 75 L126 80 Q124 89 140 92 L159 92 Q180 78 181 55 C182 34 174 22 159 22Z'],
+ ['neck','颈部侧面','M140 92 L159 92 Q162 104 174 114 L175 127 L134 127 Q141 109 140 92Z'],
+ ['chest','胸侧部','M134 127 L175 127 Q187 144 181 180 L132 180 Q124 162 126 146 Q128 134 134 127Z'],
+ ['flank','腰腹侧部','M132 180 L181 180 Q174 210 187 240 L137 240 Q129 222 129 205 Q132 191 132 180Z'],
+ ['hip','髋外侧','M137 240 L187 240 Q201 257 196 278 L139 278 Q131 259 137 240Z'],
+ ['thigh','大腿外侧','M139 278 L196 278 C195 307 181 334 177 358 L143 358 C145 337 133 303 139 278Z'],
+ ['knee','膝外侧','M143 358 L177 358 Q181 371 175 385 L143 385 Q137 372 143 358Z'],
+ ['calf','小腿外侧','M143 385 L175 385 Q186 413 177 439 Q168 458 164 476 L146 476 Q144 451 139 422 Q135 400 143 385Z'],
+ ['foot','踝足外侧','M146 476 L164 476 Q170 488 168 499 Q166 506 154 506 L107 506 Q98 505 103 499 Q115 489 134 488 Q143 484 146 476Z'],
+ ['shoulder','肩外侧','M157 116 Q179 110 192 128 Q201 139 191 157 L155 157 Q147 137 157 116Z'],
+ ['upper-arm','上臂外侧','M155 157 L191 157 Q188 179 180 205 L153 205 Q152 181 155 157Z'],
+ ['elbow','肘外侧','M153 205 L180 205 Q183 213 178 227 L153 227 Q150 216 153 205Z'],
+ ['forearm','前臂外侧','M153 227 L178 227 Q182 249 172 274 L156 274 Q149 248 153 227Z'],
+ ['hand','手腕及手外侧','M156 274 L172 274 Q181 292 176 304 Q173 312 169 307 L167 298 L165 321 Q163 327 159 322 L159 306 L154 319 Q150 322 148 318 L151 295 Q150 285 156 274Z']
+];
+for(const [view,side,transform] of [['leftSide','左',''],['rightSide','右','translate(300 0) scale(-1 1)']])for(const [id,name,d] of lateralParts)add(view,side+'-'+id,side+name,d,transform);
+
 // Dedicated close-up diagrams; coarse regions remain separate records.
 const detailZooms=['headDetail','leftHand','rightHand','leftFoot','rightFoot','torsoDetail','leftShoulder','rightShoulder','leftElbow','rightElbow','leftHip','rightHip','leftKnee','rightKnee'];
 const addDetail=(view,id,name,d,zoom,parent,transform='',label=null,short=null)=>{const parentIds=(Array.isArray(parent)?parent:[parent]).map(x=>view+'-'+x);regions.push({view,id:view+'-detail-'+id,name,d,transform,detailZoom:zoom,parentId:parentIds[0],parentIds,label,short})};
@@ -160,7 +205,7 @@ for(const mirrored of [false,true]){
  const frontFace=[
  ['forehead',side+'额头','M150 29 C104 29 76 48 71 91 L84 110 L150 110Z','forehead',[111,77]],
  ['temple',side+'太阳穴 / 颞部','M71 91 L84 110 L99 110 L96 151 L70 151 Q66 122 71 91Z','forehead',[81,132]],
- ['eye',side+'眼周','M99 110 L136 110 L134 153 L96 151Z','face',[115,131]],
+ ['eye',side+'眼周','M99 110 L136 110 L134 153 L96 151Z','face',[115,144]],
  ['cheek',side+'面颊','M70 151 L96 151 L134 153 L126 188 L109 210 L89 220 Q75 193 70 151Z','face',[101,179]],
  ['ear',side+'耳部','M70 130 Q50 111 39 132 Q32 154 43 178 Q52 194 74 178 L70 151Z','face',[50,154]],
  ['jaw',side+'下颌','M89 220 L109 210 L123 240 L114 266 Q98 252 89 220Z','jaw',[105,238]]
@@ -296,9 +341,10 @@ const factors=['按压加重','活动后加重','休息后缓解','与进食相�
 const associated=['发热','恶心 / 呕吐','头晕','乏力','局部肿胀','未观察到伴随症状','不确定'];
 const fieldOptions={role:['主要疼痛部位','同时存在的其他疼痛','自述由其他部位放射至此','不确定'],episode:['数秒','数分钟','数十分钟','数小时','全天 / 持续','不确定'],impact:['不影响日常活动','轻微影响','影响活动或睡眠','严重影响生活','不确定'],onset:['突发（数小时内）','近期（数天）','持续（数周及以上）','其他 / 不确定'],frequency:['阵发性','持续性','间歇性','不确定'],change:['逐渐加重','逐渐减轻','基本不变','反复波动','不确定']};
 const RADIATION_ROLE='自述由其他部位放射至此';
-const state={view:'front',zoom:'full',batch:false,active:null,records:new Map()};
+const state={view:'front',zoom:'full',batch:false,active:null,records:new Map(),markMode:'region'};
+const isSideView=v=>v==='leftSide'||v==='rightSide';const viewName=v=>({front:'正面',back:'背面',leftSide:'左侧面',rightSide:'右侧面'}[v]);
 const lookup=id=>regions.find(r=>r.id===id);
-const initial=()=>({score:null,role:'',radiationSource:null,types:[],onset:'',onsetDetail:'',frequency:'',episode:'',change:'',impact:'',factors:[],associated:[],notes:''});
+const initial=()=>({score:null,role:'',radiationSource:null,types:[],onset:'',onsetDetail:'',frequency:'',episode:'',change:'',impact:'',factors:[],associated:[],notes:'',marks:[]});
 const scoreColor=n=>n===null?'#65adae':nrsChartColors[n];
 const nrsBands=[
  {min:0,max:0,range:'0',label:'无痛',hint:'没有疼痛感'},
@@ -338,13 +384,14 @@ function addRecord(id){
 }
 function removeRecord(id){
  state.records.delete(id);for(const r of state.records.values())if(r.radiationSource===id)r.radiationSource=null;
- if(state.active===id){state.active=state.records.keys().next().value??null;if(state.active){state.view=lookup(state.active).view;if(!inZoom(lookup(state.active)))state.zoom=lookup(state.active).detailZoom||'full';}}
+ if(state.active===id){state.active=state.records.keys().next().value??null;if(state.active){state.view=lookup(state.active).view;if(isSideView(state.view))state.zoom='full';if(!inZoom(lookup(state.active)))state.zoom=lookup(state.active).detailZoom||'full';}}
 }
 function setField(id,key,value){const record=state.records.get(id);if(!record)return;if(key==='radiationSource'&&value&&(!state.records.has(value)||value===id||record.role!==RADIATION_ROLE))return;record[key]=value;if(key==='role'&&value!==RADIATION_ROLE)record.radiationSource=null;}
 function toggleField(id,key,value){const record=state.records.get(id);if(!record)return;const values=record[key];const exclusive=['不确定','未观察到明确因素','未观察到伴随症状'];record[key]=values.includes(value)?values.filter(v=>v!==value):exclusive.includes(value)?[value]:[...values.filter(v=>!exclusive.includes(v)),value]}
 function basicProgress(r){return Number(r.score!==null)+Number(r.types.length>0)+Number(Boolean(r.onset||r.onsetDetail.trim()))+Number(Boolean(r.frequency))}
 function recordSummary(id,r,i){
  const region=lookup(id),title='【部位 '+(i+1)+'】'+fullRegionName(region),values=[],missing=[];
+ if(r.marks.length)values.push('疼痛范围标记（本人自述）：'+markSummary(r.marks)+'；图上示意，不代表实际物理尺寸');
  const add=(label,value)=>{if(value)values.push(label+'：'+value);else missing.push(label)};
  add('部位关系',r.role);
  values.push('疼痛强度（NRS）：'+(r.score===null?'未填写':r.score+'/10（'+nrsBand(r.score).label+'）'));
@@ -363,25 +410,84 @@ function recordSummary(id,r,i){
 function summarize(){
  return [...state.records].map(([id,r],i)=>{const s=recordSummary(id,r,i);return [s.title,...s.values,...(s.missing.length?['未填写项目：'+s.missing.join('、')]:[])].join('\n')}).join('\n\n')
 }
-function fullRegionName(r){return r.name+'（'+(r.view==='front'?'正面':'背面')+(r.detailZoom?' · 细分':'')+'）'}
+function fullRegionName(r){return r.name+'（'+viewName(r.view)+(r.detailZoom?' · 细分':'')+'）'}
 function isDetailZoom(){return detailZooms.includes(state.zoom)}
 function visibleDiagramRegions(){return regions.filter(r=>r.view===state.view&&(isDetailZoom()?r.detailZoom===state.zoom:!r.detailZoom))}
 
 function isArm(r){return /-(shoulder|upper-arm|elbow|forearm|hand)$/.test(r.id)}
 function isLeg(r){return /-(thigh|knee|calf|foot)$/.test(r.id)}
 function isHead(r){return /-(head|forehead|face|jaw|neck)$/.test(r.id)}
-function inZoom(r){if(isDetailZoom())return r.detailZoom===state.zoom;if(r.detailZoom)return false;switch(state.zoom){case 'head':return isHead(r);case 'trunk':return !isArm(r)&&!isLeg(r)&&!isHead(r);case 'leftArm':return isArm(r)&&r.id.includes('-左-');case 'rightArm':return isArm(r)&&r.id.includes('-右-');case 'legs':return isLeg(r);default:return true}}
-function zoomBox(){if(isDetailZoom())return '0 0 300 350';switch(state.zoom){case 'head':return '85 2 130 118';case 'trunk':return '87 97 126 192';case 'legs':return '76 258 148 255';case 'leftArm':return state.view==='front'?'182 109 99 232':'19 109 99 232';case 'rightArm':return state.view==='front'?'19 109 99 232':'182 109 99 232';default:return '0 0 300 520'}}
+function inZoom(r){if(isSideView(state.view))return !r.detailZoom;if(isDetailZoom())return r.detailZoom===state.zoom;if(r.detailZoom)return false;switch(state.zoom){case 'head':return isHead(r);case 'trunk':return !isArm(r)&&!isLeg(r)&&!isHead(r);case 'leftArm':return isArm(r)&&r.id.includes('-左-');case 'rightArm':return isArm(r)&&r.id.includes('-右-');case 'legs':return isLeg(r);default:return true}}
+function zoomBox(){if(isSideView(state.view))return '65 0 170 520';if(isDetailZoom())return '0 0 300 350';switch(state.zoom){case 'head':return '85 2 130 118';case 'trunk':return '87 97 126 192';case 'legs':return '76 258 148 255';case 'leftArm':return state.view==='front'?'182 109 99 232':'19 109 99 232';case 'rightArm':return state.view==='front'?'19 109 99 232':'182 109 99 232';default:return '0 0 300 520'}}
 function jumpTo(id){el(id).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function selectRegion(id,{mapSelection=false,forceScroll=false}={}){addRecord(id);state.view=lookup(id).view;if(!inZoom(lookup(id)))state.zoom=lookup(id).detailZoom||'full';renderAll();if(forceScroll||(!mapSelection||!state.batch)&&matchMedia('(max-width:850px)').matches)jumpTo('assessmentHeading');}
+function selectRegion(id,{mapSelection=false,forceScroll=false}={}){addRecord(id);state.view=lookup(id).view;if(isSideView(state.view))state.zoom='full';if(!inZoom(lookup(id)))state.zoom=lookup(id).detailZoom||'full';renderAll();if(forceScroll||(!mapSelection||!state.batch)&&matchMedia('(max-width:850px)').matches)jumpTo('assessmentHeading');}
 function nextUnfilled(excludeCurrent=true){const ids=[...state.records.keys()],start=ids.indexOf(state.active);for(let offset=1;offset<=ids.length;offset++){const id=ids[(start+offset)%ids.length];if((!excludeCurrent||id!==state.active)&&basicProgress(state.records.get(id))<4)return id}return null}
 function beginAssessment(){const ids=[...state.records.keys()];if(!ids.length)return;const first=ids.find(id=>basicProgress(state.records.get(id))<4)||state.active||ids[0];selectRegion(first,{forceScroll:true})}
+// All marker coordinates use the SVG's own coordinate system, never screen pixels.
+const markerNames={point:'点状',line:'线状',area:'范围'};
+let gesture=null;
+const markSummary=marks=>Object.keys(markerNames).map(k=>{const n=marks.filter(m=>m.kind===k).length;return n?markerNames[k]+n+'处':null}).filter(Boolean).join('、');
+function cancelGesture(){if(!gesture)return;const old=gesture;gesture=null;old.preview?.remove();try{if(el('bodyMap').hasPointerCapture(old.pointerId))el('bodyMap').releasePointerCapture(old.pointerId)}catch{}}
+function updateMarkControls(){
+ el('bodyMap').classList.toggle('drawing-mode',state.markMode!=='region');
+ document.querySelectorAll('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mark===state.markMode)));
+ const help={region:'点击人体区域，记录整个部位。',point:'在身体区域内点击，标出具体疼痛点。',line:'在一个身体区域内拖动，标出线状疼痛。',area:'在一个身体区域内拖动围出范围，松手完成。'};
+ const r=state.active&&state.records.get(state.active);const visible=state.active&&lookup(state.active).view===state.view&&inZoom(lookup(state.active));
+ el('markHelp').textContent=help[state.markMode]+(state.markMode==='region'?'':' 跨部位请分别标记。');
+ el('undoMark').hidden=!(visible&&r?.marks.length);
+}
+function markerPath(points,closed=false){return 'M'+points.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L')+(closed?'Z':'')}
+function drawPainMark(parent,mk,mark,preview=false){
+ const cls='pain-mark '+(preview?'mark-preview':'mark-final')+' mark-'+mark.kind;
+ if(mark.kind==='point'){const [p]=mark.points;parent.append(mk('circle',{cx:p.x,cy:p.y,r:5.3,class:cls}));parent.append(mk('circle',{cx:p.x,cy:p.y,r:2.3,class:'mark-core'}))}
+ else parent.append(mk('path',{d:markerPath(mark.points,mark.kind==='area'&&!preview),class:cls}));
+}
+function renderPainMarks(map,mk,defs){
+ let index=0;for(const r of visibleDiagramRegions()){
+ const record=state.records.get(r.id);if(!record?.marks.length||!inZoom(r))continue;
+ const clipId='painClip'+index++;const clip=mk('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});clip.append(mk('path',{d:r.d,transform:r.transform}));defs.append(clip);
+ const group=mk('g',{class:'pain-marks','data-mark-region':r.id,'clip-path':'url(#'+clipId+')','aria-hidden':'true','pointer-events':'none'});
+ for(const mark of record.marks)drawPainMark(group,mk,mark);map.append(group);
+ }
+}
+function pointerPoint(event,svg){const matrix=svg.getScreenCTM();if(!matrix)return null;const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());return {x:p.x,y:p.y}}
+function pointInside(event,path){try{const p=pointerPoint(event,path);return p&&path.isPointInFill(new DOMPoint(p.x,p.y))&&document.elementFromPoint(event.clientX,event.clientY)===path}catch{return false}}
+function repaintGesture(){
+ if(!gesture)return;gesture.preview.replaceChildren();const ns='http://www.w3.org/2000/svg';const mk=(type,attrs)=>{const node=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node};
+ drawPainMark(gesture.preview,mk,gesture,true);
+}
+const bodyMap=el('bodyMap');
+bodyMap.addEventListener('pointerdown',e=>{
+ if(state.markMode==='region'||gesture||!e.isPrimary||e.button!==0)return;
+ const path=e.target.closest('path[data-region][role="button"]');if(!path)return;
+ const point=pointerPoint(e,bodyMap);if(!point||!pointInside(e,path))return;e.preventDefault();
+ const preview=document.createElementNS('http://www.w3.org/2000/svg','g');preview.setAttribute('pointer-events','none');preview.setAttribute('aria-hidden','true');bodyMap.append(preview);
+ gesture={pointerId:e.pointerId,regionId:path.dataset.region,path,kind:state.markMode,points:[point],preview};
+ try{bodyMap.setPointerCapture(e.pointerId)}catch{}repaintGesture();
+});
+bodyMap.addEventListener('pointermove',e=>{
+ const g=gesture;if(!g||g.pointerId!==e.pointerId||g.kind==='point')return;e.preventDefault();
+ if(g.stopped||!pointInside(e,g.path)){g.stopped=true;return}const p=pointerPoint(e,bodyMap);if(!p)return;
+ const last=g.points[g.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>=1.5&&g.points.length<600){g.points.push(p);repaintGesture()}
+});
+bodyMap.addEventListener('pointerup',e=>{
+ const g=gesture;if(!g||g.pointerId!==e.pointerId)return;e.preventDefault();
+ if(g.kind!=='point'&&!g.stopped&&pointInside(e,g.path)){const p=pointerPoint(e,bodyMap);if(p&&Math.hypot(p.x-g.points.at(-1).x,p.y-g.points.at(-1).y)>1)g.points.push(p)}
+ const length=g.points.reduce((sum,p,i)=>i?sum+Math.hypot(p.x-g.points[i-1].x,p.y-g.points[i-1].y):0,0);
+ const polygonArea=Math.abs(g.points.reduce((s,p,i)=>{const q=g.points[(i+1)%g.points.length];return s+p.x*q.y-q.x*p.y},0))/2;
+ const valid=g.kind==='point'||(g.kind==='line'&&length>=5)||(g.kind==='area'&&g.points.length>=3&&polygonArea>=9);
+ cancelGesture();if(!valid){toast('标记太小，请在部位内拖动');return}
+ addRecord(g.regionId);state.records.get(g.regionId).marks.push({kind:g.kind,points:g.points});renderAll();
+});
+bodyMap.addEventListener('pointercancel',cancelGesture);bodyMap.addEventListener('lostpointercapture',cancelGesture);
+el('markModes').addEventListener('click',e=>{const b=e.target.closest('[data-mark]');if(b){cancelGesture();state.markMode=b.dataset.mark;updateMarkControls()}});
+el('undoMark').onclick=()=>{const r=state.records.get(state.active);if(r?.marks.length){r.marks.pop();renderAll();toast('已撤销最后一个标记')}};
 function renderMap(){
- const map=el('bodyMap');map.replaceChildren();map.setAttribute('viewBox',zoomBox());el('zoomPicker').value=state.zoom;el('resetZoom').disabled=state.zoom==='full';map.parentElement.classList.toggle('zoomed',state.zoom!=='full');map.parentElement.classList.toggle('detail-view',isDetailZoom());map.parentElement.classList.toggle('foot-map',state.zoom.endsWith('Foot'));renderDetailNavigation();
+ const map=el('bodyMap');cancelGesture();map.replaceChildren();map.setAttribute('viewBox',zoomBox());el('zoomPicker').value=state.zoom;el('zoomPicker').disabled=isSideView(state.view);el('resetZoom').disabled=state.zoom==='full';map.parentElement.classList.toggle('zoomed',state.zoom!=='full');map.parentElement.classList.toggle('detail-view',isDetailZoom());map.parentElement.classList.toggle('foot-map',state.zoom.endsWith('Foot'));renderDetailNavigation();updateMarkControls();
  const ns='http://www.w3.org/2000/svg';
  const mk=(type,attrs)=>{const node=document.createElementNS(ns,type);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));return node};
- const defs=mk('defs',{});const grad=mk('linearGradient',{id:'skinTone',x1:'0%',x2:'100%',y1:'12%',y2:'80%'});for(const [offset,color] of [['0%','#e7f0f0'],['52%','#d7e7e9'],['100%','#bdd4d9']])grad.append(mk('stop',{'offset':offset,'stop-color':color}));const arrow=mk('marker',{id:'radiationHead',markerWidth:'7',markerHeight:'7',refX:'6',refY:'3.5',orient:'auto',markerUnits:'strokeWidth'});arrow.append(mk('path',{d:'M0 0 L7 3.5 L0 7 L1.6 3.5Z',fill:'#0d6f79'}));const bodyGrad=mk('linearGradient',{id:'bodyTone',gradientUnits:'userSpaceOnUse',x1:'38',x2:'262',y1:'80',y2:'155'});for(const [offset,color] of [['0%','#b9ccce'],['24%','#d6e3e3'],['46%','#e8efec'],['67%','#d6e1e0'],['100%','#adbec1']])bodyGrad.append(mk('stop',{offset,'stop-color':color}));const shade=mk('linearGradient',{id:'formShade',x1:'0%',x2:'100%'});shade.append(mk('stop',{offset:'0%','stop-color':'#94acad','stop-opacity':'0.35'}),mk('stop',{offset:'50%','stop-color':'#ffffff','stop-opacity':'0.05'}),mk('stop',{offset:'100%','stop-color':'#8fa3a5','stop-opacity':'0.3'}));const footGrad=mk('radialGradient',{id:'footSkin',gradientUnits:'userSpaceOnUse',cx:'147',cy:'162',r:'172',fx:'120',fy:'140'});for(const [offset,color] of [['0%','#f4e5d7'],['60%','#e8d4c2'],['100%','#c9ad96']])footGrad.append(mk('stop',{offset,'stop-color':color}));defs.append(grad,bodyGrad,shade,footGrad,arrow);map.append(defs);
- if(state.zoom==='full')for(const [x,side] of [[48,state.view==='front'?'右侧':'左侧'],[252,state.view==='front'?'左侧':'右侧']]){const label=mk('text',{x,y:'34','text-anchor':'middle',class:'side-label'});label.textContent=side;map.append(label)}
+ const defs=mk('defs',{});const grad=mk('linearGradient',{id:'skinTone',x1:'0%',x2:'100%',y1:'12%',y2:'80%'});for(const [offset,color] of [['0%','#e7f0f0'],['52%','#d7e7e9'],['100%','#bdd4d9']])grad.append(mk('stop',{'offset':offset,'stop-color':color}));const arrow=mk('marker',{id:'radiationHead',markerWidth:'7',markerHeight:'7',refX:'6',refY:'3.5',orient:'auto',markerUnits:'strokeWidth'});arrow.append(mk('path',{d:'M0 0 L7 3.5 L0 7 L1.6 3.5Z',fill:'#0d6f79'}));const bodyGrad=mk('linearGradient',{id:'bodyTone',gradientUnits:'userSpaceOnUse',x1:'38',x2:'262',y1:'80',y2:'155'});for(const [offset,color] of [['0%','#c6aa95'],['24%','#e6d2bf'],['46%','#f3e5d8'],['67%','#ead7c7'],['100%','#c4a792']])bodyGrad.append(mk('stop',{offset,'stop-color':color}));const shade=mk('linearGradient',{id:'formShade',x1:'0%',x2:'100%'});shade.append(mk('stop',{offset:'0%','stop-color':'#94acad','stop-opacity':'0.35'}),mk('stop',{offset:'50%','stop-color':'#ffffff','stop-opacity':'0.05'}),mk('stop',{offset:'100%','stop-color':'#8fa3a5','stop-opacity':'0.3'}));const footGrad=mk('radialGradient',{id:'footSkin',gradientUnits:'userSpaceOnUse',cx:'147',cy:'162',r:'172',fx:'120',fy:'140'});for(const [offset,color] of [['0%','#f4e5d7'],['60%','#e8d4c2'],['100%','#c9ad96']])footGrad.append(mk('stop',{offset,'stop-color':color}));defs.append(grad,bodyGrad,shade,footGrad,arrow);map.append(defs);
+ if(state.zoom==='full'&&!isSideView(state.view))for(const [x,side] of [[48,state.view==='front'?'右侧':'左侧'],[252,state.view==='front'?'左侧':'右侧']]){const label=mk('text',{x,y:'34','text-anchor':'middle',class:'side-label'});label.textContent=side;map.append(label)}
  for(const r of visibleDiagramRegions()){
   const selected=state.records.has(r.id),active=state.active===r.id,enabled=inZoom(r),hasDetail=!r.detailZoom&&[...state.records.keys()].some(id=>lookup(id)?.parentIds?.includes(r.id));
   const attrs={d:r.d,transform:r.transform,class:'anatomy'+(selected?' selected':'')+(active?' active':'')+(enabled?'':' context')+(hasDetail?' has-detail':''),'data-region':r.id};if(enabled)Object.assign(attrs,{tabindex:'0',role:'button','aria-label':r.name+(hasDetail?'（包含已记录细分部位）':''),'aria-pressed':selected?'true':'false'});else attrs['aria-hidden']='true';const path=mk('path',attrs);
@@ -391,9 +497,9 @@ function renderMap(){
   path.addEventListener('pointerleave',()=>el('hoverLabel').textContent=state.active&&lookup(state.active).view===state.view&&inZoom(lookup(state.active))?lookup(state.active).name:'点击身体部位进行标记');
   path.addEventListener('focus',()=>el('hoverLabel').textContent=r.name);
   const select=()=>selectRegion(r.id,{mapSelection:true});
-  path.addEventListener('click',select);path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();const current=[...map.querySelectorAll('[data-region]')].find(p=>p.dataset.region===r.id);current?.focus();}});map.append(path);
+  path.addEventListener('click',()=>{if(state.markMode==='region')select()});path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();const current=[...map.querySelectorAll('[data-region]')].find(p=>p.dataset.region===r.id);current?.focus();}});map.append(path);
  }
- if(!isDetailZoom()){
+ if(isSideView(state.view)){renderSideLandmarks(map,mk)}else if(!isDetailZoom()){
  const clip=mk('clipPath',{id:'bodyOutlineClip'});for(const r of visibleDiagramRegions())clip.append(mk('path',{d:r.d,transform:r.transform}));defs.append(clip);
  const anatomyGroup=mk('g',{'clip-path':'url(#bodyOutlineClip)','pointer-events':'none','aria-hidden':'true'});
  const contours=state.view==='front'?
@@ -405,9 +511,15 @@ function renderMap(){
  'M92 138Q87 147 91 155 M208 138Q213 147 209 155 M88 170Q80 188 83 204 M212 170Q220 188 217 204 M79 220Q84 216 91 222 M221 220Q216 216 209 222 M72 240Q66 258 64 270 M228 240Q234 258 236 270 M114 286Q118 315 121 351 M186 286Q182 315 179 351 M113 366Q122 370 131 366 M187 366Q178 370 169 366 M114 389Q103 410 114 434 M186 389Q197 410 186 434 M128 389Q134 412 122 440 M172 389Q166 412 178 440 M118 441L117 484 M182 441L183 484 M106 494Q116 501 126 494 M194 494Q184 501 174 494';
  anatomyGroup.append(mk('path',{d:landmarks,class:'landmark'}));map.append(anatomyGroup);
  }else renderDetailLabels(map,mk);
+ renderPainMarks(map,mk,defs);
  for(const [target,record] of state.records){const source=record.radiationSource;if(!source||record.role!==RADIATION_ROLE||!state.records.has(source))continue;if(state.active!==source&&state.active!==target)continue;const a=lookup(source),b=lookup(target);if(a.view!==state.view||b.view!==state.view||!inZoom(a)||!inZoom(b))continue;const center=r=>{const p=[...map.querySelectorAll('[data-region]')].find(x=>x.dataset.region===r.id),box=p.getBBox();return {x:r.transform?300-(box.x+box.width/2):box.x+box.width/2,y:box.y+box.height/2}};const p=center(a),q=center(b),dist=Math.hypot(q.x-p.x,q.y-p.y);if(dist<3)continue;const unit={x:(q.x-p.x)/dist,y:(q.y-p.y)/dist},pad=Math.min(5,dist/4);map.append(mk('path',{d:'M'+(p.x+unit.x*pad)+' '+(p.y+unit.y*pad)+' L'+(q.x-unit.x*pad)+' '+(q.y-unit.y*pad),class:'radiation-arrow','marker-end':'url(#radiationHead)','aria-hidden':'true'}));}
  el('hoverLabel').textContent=state.active&&lookup(state.active).view===state.view&&inZoom(lookup(state.active))?lookup(state.active).name:'点击身体部位进行标记';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
+}
+function renderSideLandmarks(map,mk){
+ const r=visibleDiagramRegions()[0];if(!r)return;const g=mk('g',{transform:r.transform,'pointer-events':'none','aria-hidden':'true'});
+ const d='M126 53 Q131 50 135 53 M125 77 Q130 79 134 77 M151 47 Q165 40 164 56 Q164 68 154 66 Q150 62 153 56 M140 100 Q146 112 142 122 M177 132 Q187 139 185 147 M164 164 Q157 186 162 199 M159 211 Q165 215 172 213 M162 237 Q167 253 163 267 M147 288 Q155 307 151 341 M160 364 Q171 370 160 379 M165 393 Q172 417 162 448 M153 461 L152 479 M113 501 Q137 503 156 501';
+ g.append(mk('path',{d,class:'surface-landmark'}));map.append(g);const title=mk('text',{x:150,y:15,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});title.textContent=viewName(state.view);map.append(title);
 }
 function renderFootLandmarks(map,mk){
  const region=visibleDiagramRegions()[0];if(!region)return;
@@ -433,19 +545,34 @@ function renderFootLandmarks(map,mk){
  }
  map.append(g);
 }
+function renderOtherLandmarks(map,mk){
+ const r=visibleDiagramRegions()[0];if(!r)return;let d='';
+ if(state.zoom.endsWith('Hand'))d=state.view==='front'?'M91 80 Q101 75 111 80 M124 56 Q136 50 148 56 M160 73 Q171 68 182 73 M194 111 Q206 106 215 111 M89 133 Q101 129 114 133 M123 113 Q136 109 150 113 M157 133 Q171 129 185 133 M193 145 Q204 143 214 146 M37 169 Q42 168 49 176 M119 193 Q145 211 183 197 M130 205 Q121 230 118 262 M144 264 Q171 249 196 246 M121 303 Q153 310 185 303':'M89 127 Q101 123 113 127 M124 102 Q136 98 150 102 M157 121 Q171 117 185 121 M193 145 Q204 141 215 145 M111 175 Q124 219 136 283 M137 174 Q146 224 148 283 M169 174 Q169 227 157 282 M194 175 Q181 226 167 282 M120 303 Q153 311 184 303';
+ else if(state.zoom==='headDetail')d=state.view==='front'?'M100 119 Q114 111 130 118 M170 118 Q186 111 200 119 M103 133 Q115 127 128 133 Q115 137 103 133 M172 133 Q185 127 197 133 Q185 137 172 133 M144 145 Q143 170 137 181 Q150 187 163 181 M133 217 Q150 210 167 217 Q150 224 133 217 M47 139 Q58 130 64 147 Q53 154 56 164 M253 139 Q242 130 236 147 Q247 154 244 164':'M81 122 Q89 66 150 59 Q211 66 219 122 M85 180 Q108 242 150 255 Q192 242 215 180 M47 139 Q58 130 64 147 M253 139 Q242 130 236 147';
+ else if(state.zoom==='torsoDetail')d=state.view==='front'?'M71 68 Q97 48 130 60 M229 68 Q203 48 170 60 M71 117 Q100 139 129 127 M229 117 Q200 139 171 127 M150 214 Q144 220 150 225 Q156 220 150 214 M96 276 Q112 290 139 300 M204 276 Q188 290 161 300':'M84 100 Q99 83 125 96 M216 100 Q201 83 175 96 M89 119 Q99 148 124 145 M211 119 Q201 148 176 145 M150 64 L150 270 M92 280 Q118 303 140 304 M208 280 Q182 303 160 304';
+ else if(state.zoom.endsWith('Shoulder'))d='M107 91 Q142 65 190 79 M124 112 Q117 155 133 189 M187 104 Q213 132 201 190 M137 221 Q145 263 147 294';
+ else if(state.zoom.endsWith('Hip'))d='M111 88 Q150 69 190 88 M104 139 Q125 155 131 188 M195 142 Q178 166 174 190 M125 236 Q135 271 137 301 M175 236 Q165 271 163 301';
+ else if(state.zoom.endsWith('Knee'))d=state.view==='front'?'M130 74 Q134 102 144 124 M170 74 Q166 102 156 124 M137 152 Q150 140 163 152 Q170 176 150 190 Q130 176 137 152 M132 226 Q139 255 138 287 M168 226 Q161 255 162 287':'M128 78 Q131 133 143 157 M172 78 Q169 133 157 157 M116 174 Q150 190 184 174 M129 223 Q123 260 139 290 M171 223 Q177 260 161 290';
+ else if(state.zoom.endsWith('Elbow'))d=state.view==='front'?'M130 64 Q135 117 143 149 M170 64 Q165 117 157 149 M115 169 Q150 181 185 169 M135 219 Q132 258 138 290 M165 219 Q168 258 162 290':'M131 75 Q140 112 143 148 M169 75 Q160 112 157 148 M136 158 Q150 146 164 158 Q167 179 150 191 Q133 179 136 158 M137 220 Q143 258 140 292 M163 220 Q157 258 160 292';
+ if(!d)return;const transform=state.zoom.endsWith('Hand')||jointKinds.some(j=>state.zoom.endsWith(j))?r.transform:'';map.append(mk('path',{d,transform,class:'surface-landmark','aria-hidden':'true'}));
+ if(state.zoom.endsWith('Hand')&&state.view==='back'){
+  const nails=['M90 67 Q101 59 112 67 L111 85 Q101 92 91 85Z','M125 39 Q136 31 147 39 L147 57 Q136 64 125 57Z','M160 57 Q171 49 182 57 L182 76 Q171 82 160 76Z','M195 99 Q205 92 214 100 L213 114 Q204 121 195 114Z','M29 167 Q33 157 40 164 L49 173 Q45 181 38 178Z'];
+  const nailGroup=mk('g',{transform,'pointer-events':'none','aria-hidden':'true'});for(const d of nails)nailGroup.append(mk('path',{d,class:'foot-nail'}));map.append(nailGroup);
+ }
+}
 function renderDetailLabels(map,mk){
- if(state.zoom.endsWith('Foot'))renderFootLandmarks(map,mk);
+ if(state.zoom.endsWith('Foot'))renderFootLandmarks(map,mk);else renderOtherLandmarks(map,mk);
  const title=mk('text',{x:150,y:15,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});const joint=jointKinds.find(j=>state.zoom.endsWith(j));const viewName=state.zoom==='headDetail'?(state.view==='front'?'头面部 · 正面':'头部 · 背面'):state.zoom==='torsoDetail'?(state.view==='front'?'胸腹细分 · 正面':'脊背细分 · 背面'):joint?(state.zoom.startsWith('left')?'左':'右')+({Shoulder:'肩',Elbow:'肘',Hip:'髋',Knee:'膝'}[joint])+'关节周围 · '+(state.view==='front'?'正面':'背面'):state.zoom.endsWith('Hand')?(state.zoom.startsWith('left')?'左手':'右手')+(state.view==='front'?' · 手掌侧':' · 手背侧'):(state.zoom.startsWith('left')?'左足':'右足')+(state.view==='front'?' · 足背侧':' · 足跟侧');title.textContent=viewName;map.append(title);if(state.zoom==='headDetail'||state.zoom==='torsoDetail'){for(const [x,label] of [[31,state.view==='front'?'右侧':'左侧'],[269,state.view==='front'?'左侧':'右侧']]){const sideLabel=mk('text',{x,y:39,'text-anchor':'middle',class:'detail-mark','aria-hidden':'true'});sideLabel.textContent=label;map.append(sideLabel)}}
  for(const r of visibleDiagramRegions()){if(!r.label)continue;const [x,y]=r.label;const label=mk('text',{x:r.transform?300-x:x,y,'text-anchor':'middle',class:'detail-label','aria-hidden':'true'});let name=r.short||r.name.replace(/^[左右]/,'').split(' / ')[0];if(name==='拇指根部')name='拇指根';const shortLabels={大脚趾:'1趾',第二脚趾:'2趾',第三脚趾:'3趾',第四脚趾:'4趾',小脚趾:'5趾',后踝内侧:'内踝',后踝外侧:'外踝',跟腱区域:'跟腱',太阳穴:'颞部'};name=shortLabels[name]||name;if(name.length>5)name=name.slice(0,5);label.textContent=name;map.append(label)}
- if(state.zoom==='headDetail'&&state.view==='front'){map.append(mk('path',{d:'M104 131q10 -5 20 0 M176 131q10 -5 20 0 M149 138l-5 36 10 3 M134 219q16 4 32 0',class:'detail-stroke','aria-hidden':'true'}))}
+
 }
-function setZoom(value){state.zoom=value;renderMap();renderRegionPicker()}
-function renderDetailNavigation(){const box=el('detailShortcuts'),hint=el('detailHint');box.replaceChildren();const labels={headDetail:'头面部细分',leftHand:'左手细分',rightHand:'右手细分',leftFoot:'左足细分',rightFoot:'右足细分',torsoDetail:'胸腹 / 脊背细分',leftShoulder:'左肩细分',rightShoulder:'右肩细分',leftElbow:'左肘细分',rightElbow:'右肘细分',leftHip:'左髋细分',rightHip:'右髋细分',leftKnee:'左膝细分',rightKnee:'右膝细分'};let options=[];if(state.zoom==='full')options=['headDetail','torsoDetail','leftHand','rightHand','leftFoot','rightFoot'];else if(state.zoom==='trunk')options=['torsoDetail','leftShoulder','rightShoulder','leftHip','rightHip'];else if(state.zoom==='head')options=['headDetail'];else if(state.zoom==='leftArm')options=['leftShoulder','leftElbow','leftHand'];else if(state.zoom==='rightArm')options=['rightShoulder','rightElbow','rightHand'];else if(state.zoom==='legs')options=['leftHip','rightHip','leftKnee','rightKnee','leftFoot','rightFoot'];box.hidden=!options.length;for(const z of options){const btn=document.createElement('button');btn.type='button';btn.textContent=labels[z];btn.onclick=()=>setZoom(z);box.append(btn)}hint.hidden=!isDetailZoom();hint.textContent=state.zoom==='headDetail'?'精细示意图 · 可选择额头、眼周、面颊等具体位置。':state.zoom==='torsoDetail'?(state.view==='front'?'胸部及腹部九区示意；左右以自身为准。':'脊背表面分区 · 按颈、胸、腰及骶尾区域记录，不指认具体椎骨节段。'):jointKinds.some(j=>state.zoom.endsWith(j))?'关节周围示意 · 内侧朝身体中线，外侧远离中线。':state.zoom.endsWith('Hand')?'手指朝上示意；正面为手掌侧，背面为手背侧。':state.view==='front'?'足背及足趾示意；背面切换可记录足跟。':'足跟及后踝示意；正面切换可记录足背和足趾。';el('childHint').hidden=isDetailZoom()||![...state.records.keys()].some(id=>lookup(id)?.detailZoom&&lookup(id).view===state.view);el('mapHint').textContent=isDetailZoom()?'精细部位可单独评估；同一疼痛请尽量避免重复标记大区与细分部位。':'左右侧以你自身为准；可跨视图选择多个部位。'}
+function setZoom(value){if(isSideView(state.view))return;state.zoom=value;renderMap();renderRegionPicker()}
+function renderDetailNavigation(){const box=el('detailShortcuts'),hint=el('detailHint');box.replaceChildren();const labels={headDetail:'头面部细分',leftHand:'左手细分',rightHand:'右手细分',leftFoot:'左足细分',rightFoot:'右足细分',torsoDetail:'胸腹 / 脊背细分',leftShoulder:'左肩细分',rightShoulder:'右肩细分',leftElbow:'左肘细分',rightElbow:'右肘细分',leftHip:'左髋细分',rightHip:'右髋细分',leftKnee:'左膝细分',rightKnee:'右膝细分'};let options=[];if(isSideView(state.view))options=[];else if(state.zoom==='full')options=['headDetail','torsoDetail','leftHand','rightHand','leftFoot','rightFoot'];else if(state.zoom==='trunk')options=['torsoDetail','leftShoulder','rightShoulder','leftHip','rightHip'];else if(state.zoom==='head')options=['headDetail'];else if(state.zoom==='leftArm')options=['leftShoulder','leftElbow','leftHand'];else if(state.zoom==='rightArm')options=['rightShoulder','rightElbow','rightHand'];else if(state.zoom==='legs')options=['leftHip','rightHip','leftKnee','rightKnee','leftFoot','rightFoot'];box.hidden=!options.length;for(const z of options){const btn=document.createElement('button');btn.type='button';btn.textContent=labels[z];btn.onclick=()=>setZoom(z);box.append(btn)}hint.hidden=!isDetailZoom()&&!isSideView(state.view);hint.textContent=isSideView(state.view)?'侧面图用于记录身体外侧区域；切换正面或背面可进一步细分。':state.zoom==='headDetail'?'精细示意图 · 可选择额头、眼周、面颊等具体位置。':state.zoom==='torsoDetail'?(state.view==='front'?'胸部及腹部九区示意；左右以自身为准。':'脊背表面分区 · 按颈、胸、腰及骶尾区域记录，不指认具体椎骨节段。'):jointKinds.some(j=>state.zoom.endsWith(j))?'关节周围示意 · 内侧朝身体中线，外侧远离中线。':state.zoom.endsWith('Hand')?'手指朝上示意；正面为手掌侧，背面为手背侧。':state.view==='front'?'足背及足趾示意；背面切换可记录足跟。':'足跟及后踝示意；正面切换可记录足背和足趾。';el('childHint').hidden=isDetailZoom()||![...state.records.keys()].some(id=>lookup(id)?.detailZoom&&lookup(id).view===state.view);el('mapHint').textContent=isDetailZoom()?'精细部位可单独评估；同一疼痛请尽量避免重复标记大区与细分部位。':'左右侧以你自身为准；可跨视图选择多个部位。'}
 function renderRegionPicker(){const picker=el("regionPicker");picker.replaceChildren();const blank=document.createElement("option");blank.value="";blank.textContent="从部位列表选择…";picker.append(blank);for(const r of visibleDiagramRegions().filter(inZoom)){const opt=document.createElement("option");opt.value=r.id;opt.textContent=r.name+(state.records.has(r.id)?"（已选）":"");picker.append(opt)}picker.value="";}
 function renderList(){
  el('count').textContent='已选 '+state.records.size+' 个部位';el('reset').disabled=!state.records.size;el('mobileCount').textContent=state.records.size+' 个部位';el('goAssessment').disabled=!state.active;renderRegionPicker();
  const list=el('regionList');list.replaceChildren();
- for(const [id,r] of state.records){const region=lookup(id);let wrap=document.createElement('div');wrap.className='region-chip'+(state.active===id?' current':'');const label=document.createElement('button');const name=document.createElement('span');const duplicate=[...state.records.keys()].some(other=>other!==id&&lookup(other)?.name===region.name);name.textContent=region.name+(region.detailZoom||duplicate?'（'+(region.view==='front'?'正':'背')+'）':'')+(r.score===null?'':' · '+r.score+'/10');const completion=document.createElement('span');completion.className='completion-chip';completion.dataset.progressFor=id;label.append(name,completion);label.setAttribute('aria-label','编辑'+region.name+(duplicate?'（'+(region.view==='front'?'正面':'背面')+'）':''));label.onclick=()=>selectRegion(id);const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','移除'+region.name+(duplicate?'（'+(region.view==='front'?'正面':'背面')+'）':''));remove.onclick=()=>{removeRecord(id);renderAll()};wrap.append(label,remove);list.append(wrap)}
+ for(const [id,r] of state.records){const region=lookup(id);let wrap=document.createElement('div');wrap.className='region-chip'+(state.active===id?' current':'');const label=document.createElement('button');const name=document.createElement('span');const duplicate=[...state.records.keys()].some(other=>other!==id&&lookup(other)?.name===region.name);name.textContent=region.name+(region.detailZoom||duplicate?'（'+viewName(region.view)+'）':'')+(r.score===null?'':' · '+r.score+'/10');const completion=document.createElement('span');completion.className='completion-chip';completion.dataset.progressFor=id;label.append(name,completion);label.setAttribute('aria-label','编辑'+region.name+(duplicate?'（'+viewName(region.view)+'）':''));label.onclick=()=>selectRegion(id);const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','移除'+region.name+(duplicate?'（'+viewName(region.view)+'）':''));remove.onclick=()=>{removeRecord(id);renderAll()};wrap.append(label,remove);list.append(wrap)}
  renderRadiationList();renderNavigation();
 }
 function renderNavigation(){
@@ -476,7 +603,8 @@ function renderAssessment(){
  const area=el('assessment');area.replaceChildren();el('removeCurrent').hidden=!state.active;
  if(!state.active){area.innerHTML='<div class="assessment-empty"><div><div class="empty-icon"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><strong>请选择疼痛部位</strong><p>点击人体图中的位置，即可填写该部位的疼痛情况。</p></div></div>';return}
  const id=state.active,r=state.records.get(id),region=lookup(id);
- const heading=document.createElement('div');heading.style.cssText='display:flex;align-items:center;gap:8px;margin:-4px 0 16px';const title=document.createElement('strong');title.textContent=region.name;title.style.fontSize='19px';const side=document.createElement('span');side.className='tag-count';side.textContent=(region.view==='front'?'正面':'背面')+(region.detailZoom?' · 细分':'');const progress=document.createElement('span');progress.id='currentProgress';progress.className='record-progress';heading.append(title,side,progress);area.append(heading);
+ const heading=document.createElement('div');heading.style.cssText='display:flex;align-items:center;gap:8px;margin:-4px 0 16px';const title=document.createElement('strong');title.textContent=region.name;title.style.fontSize='19px';const side=document.createElement('span');side.className='tag-count';side.textContent=viewName(region.view)+(region.detailZoom?' · 细分':'');const progress=document.createElement('span');progress.id='currentProgress';progress.className='record-progress';heading.append(title,side,progress);area.append(heading);
+ if(r.marks.length){const p=document.createElement('p');p.className='mark-assessment-note';p.textContent='范围标记：'+markSummary(r.marks);area.append(p)}
  const scale=document.createElement('div');const intro=document.createElement('p');intro.className='nrs-intro';intro.textContent='请选择此部位当前的痛感。表情和文字帮助理解分值，按你自己的感受评分。';
  const visual=document.createElement('div');visual.className='nrs-visual';
  const ruler=document.createElement('div');ruler.className='nrs-ruler';ruler.setAttribute('aria-hidden','true');
@@ -499,14 +627,14 @@ function renderAll(){renderMap();renderList();renderAssessment();renderSummary()
 function toast(text){el('toast').textContent=text;el('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el('toast').hidden=true,2300)}
 async function copySummary(){const content=summarize();if(!content)return;const text='个人疼痛症状记录\n以下为本人填写的症状信息，未填写项不代表没有症状。\n\n'+content+'\n\n'+DISCLAIMER;
  try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);toast('已复制症状摘要')}catch{const input=document.createElement('textarea');input.value=text;input.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();if(ok)toast('已复制症状摘要');else{const manual=document.createElement('textarea');manual.value=text;manual.readOnly=true;manual.style.marginTop='10px';el('summary').append(manual);manual.focus();manual.select();toast('请手动复制已选中文本')}}}
-el('viewSwitch').addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(btn){state.view=btn.dataset.view;renderMap();renderRegionPicker()}});
+el('viewSwitch').addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(btn){const wasSide=isSideView(state.view);state.view=btn.dataset.view;if(wasSide||isSideView(state.view))state.zoom='full';renderMap();renderRegionPicker()}});
 el('radiationShortcut').onclick=()=>{if(!state.active)return;const record=state.records.get(state.active);if(!record)return;const extra=el('advanced');if(!extra)return;extra.open=true;const role=el('field-role');if(record.role===RADIATION_ROLE){el('field-radiationSource')?.focus();}else{role.focus();}extra.scrollIntoView({block:'start',behavior:'smooth'});};
 el('regionPicker').onchange=e=>{if(e.target.value)selectRegion(e.target.value,{mapSelection:true})};
 el('batchMode').onchange=e=>{state.batch=e.target.checked;el('batchHint').hidden=!state.batch};el('startAssessment').onclick=beginAssessment;el('recordPicker').onchange=e=>{if(e.target.value)selectRegion(e.target.value,{forceScroll:true})};for(const [button,delta] of [['prevRecord',-1],['nextRecord',1]])el(button).onclick=()=>{const ids=[...state.records.keys()],id=ids[ids.indexOf(state.active)+delta];if(id)selectRegion(id,{forceScroll:true})};el('backToMap').onclick=()=>jumpTo('mapHeading');el('nextIncomplete').onclick=()=>{const id=nextUnfilled();if(id)selectRegion(id,{forceScroll:true});else jumpTo('summaryHeading')};
 el('zoomPicker').onchange=e=>setZoom(e.target.value);el('resetZoom').onclick=()=>setZoom('full');
 for(const [button,section] of [['goMap','mapHeading'],['goAssessment','assessmentHeading'],['goSummary','summaryHeading']])el(button).onclick=()=>jumpTo(section);
 el('removeCurrent').onclick=()=>{if(state.active){removeRecord(state.active);renderAll()}};
-el('reset').onclick=()=>{if(state.records.size&&confirm('清空所有疼痛记录？此操作不可撤销。')){state.records.clear();state.active=null;state.view='front';state.zoom='full';state.batch=false;renderAll();toast('已清空记录')}};
+el('reset').onclick=()=>{if(state.records.size&&confirm('清空所有疼痛记录？此操作不可撤销。')){state.records.clear();state.active=null;state.view='front';state.zoom='full';state.batch=false;state.markMode='region';renderAll();toast('已清空记录')}};
 el('copy').onclick=copySummary;
 renderAll();
 const mapCard=document.querySelector('.map-card');function updateMapStickiness(){mapCard.classList.toggle('can-stick',innerWidth>850&&mapCard.offsetHeight<=innerHeight-32)}updateMapStickiness();window.addEventListener('resize',updateMapStickiness);if(typeof ResizeObserver==='function')new ResizeObserver(updateMapStickiness).observe(mapCard);
