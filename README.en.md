@@ -4,7 +4,7 @@
 
 Med Point is an interactive, two-dimensional body-map tool for pain localization, symptom assessment, and structured symptom summaries. It helps users organize self-reported pain into clear, factual records for communication with clinicians or AI assistants. It does not diagnose medical conditions or provide treatment or medication recommendations.
 
-Current version: **V1.1**. The application interface is currently in Simplified Chinese.
+Current version: **V1.2**. The application interface is currently in Simplified Chinese.
 
 ## Features
 
@@ -23,6 +23,10 @@ Current version: **V1.1**. The application interface is currently in Simplified 
 - **Optional detailed timeline:** onset date and time, onset pattern, previous similar experiences, estimated episode count over the past 24 hours, time-of-day pattern, and editable free-text entries for significant changes in symptoms. Each region retains its own entries and only completed optional observations are added to the summary.
 - **Optional symptom details:** Specify the primary or other painful areas, self-reported radiation, more precise onset time, episode duration, changes over time, and impact on daily life.
 - **Self-reported radiation links:** Explicitly connect a reported source and destination. A dashed line in the same view represents the user's reported connection, not an actual anatomical transmission pathway. Connections across views are displayed as text.
+- **Quick and detailed modes:** The default quick mode presents current NRS, pain quality, onset, frequency and notes; detailed mode reveals all assessment modules. Per-score explanations can expand in quick mode. Hidden values remain recorded and included in the summary.
+- **Cross-view region search:** Search all 296 regions by name, with common Chinese terminology, keyboard navigation and direct access to the relevant view or close-up.
+- **Safe basic-field reuse:** Fill empty current NRS, pain quality, approximate onset and frequency fields from another recorded region. Replacement requires confirmation; exact onset details, markings, radiation links and optional data are never copied.
+- **Removal and overlap protection:** Explicit parent/child overlap notices support review, keeping separate records or removing the current record. Undo or redo the most recent individual removal; reselecting the removed region also restores it. Clearing all records is irreversible and clears the undo cache.
 - **Batch selection and quick assessment:** Select multiple regions before filling in their assessments. Navigate among selected records with a selector, previous/next controls, and a shortcut to the next incomplete record.
 - **Entry progress:** Display progress for four basic fields: NRS score, pain quality, onset, and frequency. This measures data entry only; it is not a clinical completeness or risk score.
 - **Live symptom summary:** Show recorded information in compact region cards, group unanswered fields separately, and copy the summary. Explicitly record no observed associated symptoms or factors, distinguishing these from unanswered or uncertain fields.
@@ -41,7 +45,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## How to Use
 
-1. Select the anterior, posterior, left lateral or right lateral view, then click one or more painful areas on the body map or select them from the region list. Choose a zoom or close-up shortcut for more precise selection, or select torso/back and individual joints directly from the zoom menu. Avoid recording the same pain twice at both the coarse and fine levels. Select point, line or area mode to mark pain within a region. On mobile, drawing mode disables scrolling on the map; return to region mode to restore normal scrolling.
+1. Select the anterior, posterior, left lateral or right lateral view, then click one or more painful areas on the body map or search/select them from the region list. Choose a zoom or close-up shortcut for more precise selection, or select torso/back and individual joints directly from the zoom menu. Avoid recording the same pain twice at both the coarse and fine levels. Select point, line or area mode to mark pain within a region. On mobile, drawing mode disables scrolling on the map; return to region mode to restore normal scrolling.
 2. Optionally enable batch selection to mark several areas first, then start the assessment. Use the record selector, previous/next controls, or the next-incomplete shortcut to navigate. Information that is unknown or uncertain can be left blank.
 3. If you personally experience pain radiating from one area to another, first mark both areas. Edit the destination, expand the optional symptom details, select the self-reported radiation relationship, and specify the previously marked source. A shortcut below the body map is also available. Removing the source or changing the destination's relationship clears the connection.
 4. Review the live symptom summary and select the copy button to share it with a clinician or AI assistant.
@@ -57,7 +61,7 @@ Open `index.html`. No runtime dependencies, API keys, or server setup are requir
 
 ## Development & Testing
 
-The `test.cjs` script uses Playwright for automated browser regression testing. It covers 93 overview regions and 203 close-up targets, four views, free marks and undo, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, foot contours and mirrored orientation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, multidimensional NRS with unset and zero values, consistency prompts, nine contextual groups, independent timelines, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
+The `test.cjs` script uses Playwright for automated browser regression testing. It covers 93 overview regions and 203 close-up targets, four views, free marks and undo, regional zoom, abdominal regions, posterior surface regions, bilateral joint maps, left/right orientation, overview indicators, batch selection, record navigation, foot contours and mirrored orientation, NRS face anchors, gradient, all score descriptions, boundaries and synchronized grading, body outlines, entry progress, independent records, multidimensional NRS with unset and zero values, consistency prompts, nine contextual groups, independent timelines, quick and detailed modes, cross-view search, basic-field reuse, overlap notices, undo and redo individual removals, explicit absence choices, radiation links, clipboard copying, record removal, and mobile interactions.
 
 With Node.js installed, run the following in the project directory:
 
@@ -89,6 +93,7 @@ Optional environment variables:
 | V0.9 | More natural dorsal foot and heel illustrations; all 268 hierarchical targets retained |
 | V1.0 | Four views, 296 hierarchical targets, free point/line/area marking and consistent anatomical styling |
 | V1.1 | Multidimensional NRS, nine region-specific observation groups, editable timelines and synchronized summaries |
+| V1.2 | Quick and detailed modes, cross-view search, safe reuse, overlap notices and reversible individual removal |
 
 ## Scale References
 
